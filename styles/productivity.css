@@ -1,0 +1,344 @@
+/* Sticky Notes */
+.notes-card { display: flex; flex-direction: column; gap: 8px; }
+.notes-search-row { display: flex; align-items: center; gap: 6px; }
+.notes-search-row[hidden] { display: none !important; }
+.note-search-input {
+  flex: 1;
+  background: color-mix(in srgb, var(--shade-3) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 10%, transparent);
+  border-radius: 10px;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  color: var(--shade-3);
+  font-family: inherit;
+  outline: none;
+}
+.note-search-empty { font-size: 0.75rem; opacity: 0.55; padding: 4px; }
+
+.notes-tabs-row { display: flex; align-items: center; gap: 6px; }
+.notes-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+.notes-tabs::-webkit-scrollbar { display: none; }
+
+.note-tab {
+  background: color-mix(in srgb, var(--shade-3) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 10%, transparent);
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--shade-3);
+  opacity: 0.65;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.note-tab.is-active {
+  opacity: 1;
+  background: color-mix(in srgb, var(--shade-3) 14%, transparent);
+  border-color: color-mix(in srgb, var(--shade-3) 24%, transparent);
+}
+.note-tab-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--shade-3);
+  opacity: 0.5;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+}
+.note-tab-close-btn:hover { opacity: 1; color: #ff6b6b; }
+
+.add-note-tab-btn {
+  background: color-mix(in srgb, var(--shade-3) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 12%, transparent);
+  color: var(--shade-3);
+  font-size: 0.9rem;
+  font-weight: 700;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.note-delete-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 92, 92, 0.12);
+  border: 1px solid rgba(255, 92, 92, 0.3);
+  font-size: 0.76rem;
+}
+.note-delete-confirm[hidden] { display: none; }
+.note-confirm-actions { display: flex; gap: 6px; }
+.note-confirm-btn {
+  background: color-mix(in srgb, var(--shade-3) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 16%, transparent);
+  color: var(--shade-3);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.note-confirm-btn.is-danger { background: rgba(255, 92, 92, 0.25); border-color: rgba(255, 92, 92, 0.45); color: #ff6b6b; }
+
+.notes-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  background: color-mix(in srgb, var(--shade-3) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 8%, transparent);
+  border-radius: 10px;
+  padding: 3px;
+}
+.toolbar-btn {
+  background: transparent;
+  border: none;
+  color: var(--shade-3);
+  opacity: 0.65;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+.toolbar-btn:hover { opacity: 1; background: color-mix(in srgb, var(--shade-3) 12%, transparent); }
+
+.note-title-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed color-mix(in srgb, var(--shade-3) 16%, transparent);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--shade-3);
+  outline: none;
+  padding: 4px 2px;
+  width: 100%;
+}
+
+.notes-editor {
+  min-height: 100px;
+  max-height: 220px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  outline: none;
+  color: var(--shade-3);
+  padding: 4px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.notes-editor::-webkit-scrollbar { display: none; }
+.notes-editor:empty::before {
+  content: attr(placeholder);
+  color: color-mix(in srgb, var(--shade-3) 38%, transparent);
+  pointer-events: none;
+  font-style: italic;
+}
+
+.notes-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid color-mix(in srgb, var(--shade-3) 8%, transparent);
+  padding-top: 6px;
+  font-size: 0.72rem;
+  opacity: 0.7;
+}
+.notes-export-btns { display: flex; gap: 4px; }
+.note-export-btn {
+  background: color-mix(in srgb, var(--shade-3) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 12%, transparent);
+  color: var(--shade-3);
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.note-export-btn:hover { background: color-mix(in srgb, var(--shade-3) 18%, transparent); }
+
+/* Todo Checklist */
+.todo-card { display: flex; flex-direction: column; gap: 10px; }
+.todo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: color-mix(in srgb, var(--shade-3) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 10%, transparent);
+  border-radius: 14px;
+  padding: 10px;
+}
+.todo-input {
+  outline: none;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--shade-3);
+  min-height: 22px;
+  max-height: 80px;
+  overflow-y: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.todo-input:empty::before {
+  content: attr(placeholder);
+  color: color-mix(in srgb, var(--shade-3) 38%, transparent);
+  pointer-events: none;
+}
+.todo-input-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  border-top: 1px solid color-mix(in srgb, var(--shade-3) 8%, transparent);
+  padding-top: 6px;
+}
+.todo-toolbar-formats { display: flex; align-items: center; gap: 3px; }
+.todo-toolbar-btn {
+  background: transparent;
+  border: none;
+  color: var(--shade-3);
+  opacity: 0.6;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.todo-toolbar-btn:hover { opacity: 1; background: color-mix(in srgb, var(--shade-3) 12%, transparent); }
+.todo-priority-select {
+  background: color-mix(in srgb, var(--shade-3) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 12%, transparent);
+  color: var(--shade-3);
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 0.72rem;
+  font-family: inherit;
+  outline: none;
+}
+.todo-priority-select option { background: var(--background); color: var(--shade-3); }
+.todo-add-btn {
+  background: color-mix(in srgb, var(--shade-3) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 18%, transparent);
+  color: var(--shade-3);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.todo-add-btn:hover { background: color-mix(in srgb, var(--shade-3) 22%, transparent); }
+
+.todo-filter-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.todo-filters { display: flex; gap: 4px; }
+.todo-filter-btn,
+.todo-clear-btn {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--shade-3) 10%, transparent);
+  color: var(--shade-3);
+  opacity: 0.65;
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.todo-filter-btn.is-active {
+  opacity: 1;
+  background: color-mix(in srgb, var(--shade-3) 16%, transparent);
+  border-color: color-mix(in srgb, var(--shade-3) 24%, transparent);
+}
+.todo-clear-btn:hover { opacity: 1; color: #ff6b6b; border-color: rgba(255, 92, 92, 0.35); }
+.todo-clear-btn[hidden] { display: none; }
+
+.todo-list { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; scrollbar-width: none; padding-right: 2px; }
+.todo-list::-webkit-scrollbar { display: none; }
+.todo-empty-state { font-size: 0.8rem; opacity: 0.55; text-align: center; padding: 14px 6px; }
+.todo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--shade-3) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 8%, transparent);
+}
+.todo-item.is-completed { opacity: 0.55; }
+.todo-checkbox-wrapper { margin-top: 2px; display: flex; }
+.todo-checkbox,
+.right-todo-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid color-mix(in srgb, var(--shade-3) 45%, transparent);
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  margin: 0;
+  flex-shrink: 0;
+}
+.todo-checkbox:checked,
+.right-todo-checkbox:checked { background: var(--shade-2); border-color: var(--shade-2); }
+.todo-checkbox:checked::before,
+.right-todo-checkbox:checked::before {
+  content: "\2713";
+  position: absolute;
+  font-size: 9px;
+  color: var(--background);
+  font-weight: 900;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.todo-priority-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  margin-top: 6px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.todo-priority-dot.is-low { background: #52c41a; }
+.todo-priority-dot.is-medium { background: #faad14; }
+.todo-priority-dot.is-high { background: #ff5c5c; }
+
+.todo-item-text {
+  flex: 1;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  outline: none;
+  color: var(--shade-3);
+  user-select: text;
+  -webkit-user-select: text;
+  word-break: break-word;
+}
+.todo-item.is-completed .todo-item-text { text-decoration: line-through; opacity: 0.7; }
+.todo-delete-btn {
+  background: transparent;
+  border: none;
+  color: var(--shade-3);
+  opacity: 0.35;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+}
+.todo-delete-btn:hover { opacity: 1; color: #ff5c5c; background: rgba(255, 92, 92, 0.12); }

@@ -1,0 +1,150 @@
+/* Clean Zone & Shared Widget Base (no sidebar) */
+.zone-top-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  max-width: 360px;
+}
+
+.zone-top-left.is-empty {
+  display: none;
+}
+
+.zone-top-left .greeting-banner {
+  position: relative;
+  text-align: left;
+  margin: 0;
+  opacity: 0.62;
+}
+
+.zone-top-left .greeting-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* Bottom Grounding Band (Centered Quote + Single-Row Shortcuts Dock) */
+.zone-bottom {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.zone-bottom.is-empty {
+  display: none;
+}
+
+/* Shared Widget Container */
+.dashboard-widget {
+  width: 100%;
+  min-width: 0;
+}
+
+.feature-panel {
+  width: 100%;
+  min-width: 0;
+  background: color-mix(in srgb, var(--shade-3) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 10%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  border-radius: 20px;
+  padding: 16px;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  gap: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--shade-3) 7%, transparent);
+  padding-bottom: 6px;
+  min-height: 24px;
+}
+
+.widget-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--shade-3);
+  opacity: 0.55;
+  margin: 0;
+  flex: 1;
+}
+
+.widget-header-actions {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.widget-icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--shade-3);
+  opacity: 0.6;
+  cursor: pointer;
+  padding: 4px 5px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Quote Settings Modal Card */
+.quote-settings-modal-card {
+  width: min(410px, 92vw);
+  max-height: 82vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  gap: 10px;
+}
+
+.quote-settings-modal-card::-webkit-scrollbar {
+  display: none;
+}
+
+.quote-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 2px;
+}
+
+.close-forecast-btn.is-inline {
+  position: static;
+  width: 30px;
+  height: 30px;
+}
+
+/* Master Disabled Override (keep Greeting visible if enabled in Appearance) */
+body.widgets-disabled .zone-top-left .dashboard-widget,
+body.widgets-disabled .zone-bottom,
+body.widgets-disabled .slide-workspace,
+body.widgets-disabled .slides-nav,
+body.widgets-disabled .slide-edge-btn {
+  display: none !important;
+}
+
+body.widgets-disabled .zone-top-left {
+  display: flex !important;
+}
+
+body.widgets-disabled .slides-track {
+  transform: translate3d(0, 0, 0) !important;
+}
+
+body.widgets-disabled .slide-clock {
+  grid-template-rows: auto minmax(0, 1fr);
+}

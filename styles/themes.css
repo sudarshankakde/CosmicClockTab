@@ -1,0 +1,133 @@
+:root {
+  --text-color: black;
+  --planet-size: 16px;
+  --orbit-thickness: 1.5px;
+  --sun-size: 110px;
+  --clock-font-scale: 1;
+}
+
+.neo {
+  --background: #221D30;
+  --shade-1: #5C5470;
+  --shade-2: #B9B4C7;
+  --shade-2-5: #b9b4c77e;
+  --shade-3: #FAF0E6;
+}
+
+.green {
+  --background: #0E2416;
+  --shade-1: #304D30;
+  --shade-2: #B6C4B6;
+  --shade-2-5: #b6c4b689;
+  --shade-3: #EEF0E5;
+}
+
+.gray {
+  --background: #E8E2D9;
+  --shade-1: #EBE3D5;
+  --shade-2: #B0A695;
+  --shade-2-5: #b0a69562;
+  --shade-3: #4A4036;
+}
+
+.sky {
+  --background: #0B1C24;
+  --shade-1: #96EFFF;
+  --shade-2: #5FBDFF;
+  --shade-2-5: #5fbcff71;
+  --shade-3: #E2F3FF;
+}
+
+.neon {
+  --background: #0C001C;
+  --shade-1: #E26EE5;
+  --shade-2: #7E30E1;
+  --shade-2-5: #7d30e17c;
+  --shade-3: #F3F8FF;
+}
+
+.warm {
+  --background: #3A1F04;
+  --shade-1: #6B240C;
+  --shade-2: #E48F45;
+  --shade-2-5: #e48f4571;
+  --shade-3: #FFF0DF;
+}
+
+.coffee {
+  --background: #1D1405;
+  --shade-1: #EAD7BB;
+  --shade-2: #BCA37F;
+  --shade-2-5: #bca37f71;
+  --shade-3: #FFF2D8;
+}
+
+.dark {
+  --background: #040303;
+  --shade-1: #461111;
+  --shade-2: #A13333;
+  --shade-2-5: #a1333379;
+  --shade-3: #FFF0F0;
+}
+
+.black {
+  --background: #000000;
+  --shade-1: #0F0F0F;
+  --shade-2: #222222;
+  --shade-2-5: #33333380;
+  --shade-3: #FFFFFF;
+  --text-color: white;
+}
+
+.ocean {
+  --background: #021526;
+  --shade-1: #03346E;
+  --shade-2: #6EACDA;
+  --shade-2-5: #6eacda7a;
+  --shade-3: #E2F3FF;
+}
+
+.sunset {
+  --background: #1B0044;
+  --shade-1: #ff4b5c;
+  --shade-2: #ffb55a;
+  --shade-2-5: #ffb55a7a;
+  --shade-3: #ffe6c7;
+}
+
+.forest {
+  --background: #0b1920;
+  --shade-1: #12372A;
+  --shade-2: #436850;
+  --shade-2-5: #43685085;
+  --shade-3: #ADBC9F;
+}
+
+.sakura {
+  --background: #FFF5F8;
+  --shade-1: #FFB7C5;
+  --shade-2: #FF8FA3;
+  --shade-2-5: #ff8fa373;
+  --shade-3: #7B506F;
+}
+
+.cyberpunk {
+  --background: #050018;
+  --shade-1: #1B1A55;
+  --shade-2: #FF66C4;
+  --shade-2-5: #ff66c47a;
+  --shade-3: #00F5FF;
+}
+
+.paper {
+  --background: #FDFCF8;
+  --shade-1: #E2DCC8;
+  --shade-2: #C7BCA1;
+  --shade-2-5: #c7bca170;
+  --shade-3: #4B4B4B;
+}
+
+.no-transition,
+.no-transition * {
+  transition: none !important;
+}

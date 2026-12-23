@@ -1,0 +1,217 @@
+/* Slide 3 — Anki-style Deck Strip, Badges, Sync Modal & Import Mapper */
+.jp-anki-badge[hidden],
+.jp-anki-fields-box[hidden] {
+  display: none !important;
+}
+
+.jp-anki-badge {
+  background: rgba(95, 189, 255, 0.2);
+  color: #8fd2ff;
+  opacity: 1;
+}
+
+.jp-mastery-badge[data-mastery="leech"] {
+  background: rgba(231, 76, 60, 0.22);
+  color: #ff8080;
+}
+
+/* Horizontal Scrollable Deck Overview Strip (Anki-style counts) */
+.jp-deck-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.jp-deck-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.jp-deck-card {
+  flex: 1 1 0;
+  min-width: 124px;
+  padding: 9px 11px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--shade-3) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 10%, transparent);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.jp-deck-card:hover {
+  background: color-mix(in srgb, var(--shade-3) 8%, transparent);
+  transform: translateY(-1px);
+}
+
+.jp-deck-card.is-selected {
+  border-color: var(--shade-2);
+  background: color-mix(in srgb, var(--shade-2) 14%, transparent);
+}
+
+.jp-deck-card.is-anki {
+  border-color: rgba(95, 189, 255, 0.35);
+}
+
+.jp-deck-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.jp-deck-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.jp-deck-gear {
+  padding: 2px 4px;
+  opacity: 0.45;
+}
+
+.jp-deck-gear:hover {
+  opacity: 1;
+}
+
+.jp-deck-counts {
+  display: flex;
+  gap: 6px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-cnt-new { color: #7cc4ff; }
+.jp-cnt-learn { color: #f6dc7a; }
+.jp-cnt-due { color: #6ee7a8; }
+
+.jp-mgr-more {
+  align-self: center;
+  margin-top: 6px;
+  padding: 7px 14px;
+}
+
+/* Customize Pool Grid (6 chips -> 3x2) */
+.jp-cust-btn-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+/* AnkiConnect Sync & Import Mapper Modals */
+.jp-anki-modal-card,
+.jp-import-modal-card {
+  width: min(470px, 94vw);
+}
+
+.jp-anki-status {
+  font-size: 0.76rem;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--shade-3) 6%, transparent);
+  opacity: 0.85;
+  line-height: 1.35;
+}
+
+.jp-anki-status[data-tone="ok"] {
+  background: rgba(46, 204, 113, 0.16);
+  color: #82efb4;
+}
+
+.jp-anki-status[data-tone="error"] {
+  background: rgba(231, 76, 60, 0.18);
+  color: #ff9494;
+}
+
+.jp-anki-origin-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--shade-3) 4%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--shade-3) 14%, transparent);
+}
+
+.jp-anki-origin-label {
+  font-size: 0.68rem;
+  opacity: 0.68;
+}
+
+.jp-anki-origin-row,
+.jp-anki-url-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jp-anki-origin-code {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.68rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.88;
+}
+
+.jp-anki-select {
+  min-width: 170px;
+  max-width: 240px;
+}
+
+.jp-anki-fields-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jp-import-map-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.jp-import-map-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.7rem;
+  opacity: 0.82;
+}
+
+.jp-import-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--shade-3) 4.5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 9%, transparent);
+}
+
+.jp-import-preview-row {
+  display: grid;
+  grid-template-columns: minmax(60px, 0.9fr) minmax(60px, 0.9fr) minmax(90px, 1.4fr);
+  gap: 8px;
+  font-size: 0.76rem;
+  padding: 3px 0;
+}
+
+.jp-import-preview-char {
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+}
+
+.jp-import-preview-read {
+  opacity: 0.65;
+}
+
+@media (max-width: 520px) {
+  .jp-import-map-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

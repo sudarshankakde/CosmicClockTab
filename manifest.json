@@ -1,16 +1,26 @@
 {
-    "manifest_version": 3,
-    "name": "Cosmic Clock Tab",
-    "version": "1.0",
-    "description": "Cosmic Clock Tab is the new tab clock. New tab allows you to see an analog clock when you open it. You can use it with 8 clock theme.The themes were inspired by galaxies and orbits.",
-    "chrome_url_overrides": {
-        "newtab": "index.html"
-    },
-    "permissions": ["storage"],
-    "icons": {
-        "16": "icons/icon16.png",
-        "32": "icons/icon32.png",
-        "48": "icons/icon48.png",
-        "128": "icons/icon128.png"
-      }
+  "manifest_version": 3,
+  "name": "Cosmic Clock Tab",
+  "version": "2.1.0",
+  "description": "A customizable cosmic new tab clock with 15 themes, choice-based quotes, weather, focus timer, notes, todos, and editable shortcuts.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "permissions": ["storage", "downloads"],
+  "host_permissions": [
+    "https://api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*",
+    "https://ipapi.co/*",
+    "https://api.bigdatacloud.net/*",
+    "https://dummyjson.com/*",
+    "http://127.0.0.1:8765/*",
+    "http://localhost:8765/*",
+    "https://raw.githubusercontent.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
 }

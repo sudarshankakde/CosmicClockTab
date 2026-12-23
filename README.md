@@ -1,62 +1,63 @@
+# Cosmic Clock Tab (v2.1.0)
 
-# Cosmic Clock Tab
+A customizable Manifest V3 Chrome new tab extension featuring an animated cosmic orbit clock, 15 celestial themes, a 240-quote choice-based inspiration engine, and a modular productivity dashboard.
 
-Chrome Extention  
+## Features
 
+- **Cosmic Orbit Clock & Display Modes**:
+  - 15 color themes (`Nebula`, `Neptune`, `Venus`, `Earth`, `Stardust`, `Supernova`, `Comet`, `Aurora`, `Lunar`, `Deep Space`, `Quasar`, `Mars`, `Jupiter`, `Eclipse`, `Void`).
+  - Toggle 12h/24h format, AM/PM badge, second hand, twinkling stars, star density, orbit style (`Dashed`, `Solid`, `Dotted`), planet/orbit/sun sizes, and font scale.
+  - **Digital-Only Mode** and **Minimal Zen Mode** for a clean clock view.
+  - Optional personalized **Greeting Banner** with time-of-day phrases.
+  - Battery-friendly animation loop that pauses when the tab is hidden and drops to 1 Hz when the second hand is hidden.
 
-Introducing GalaxyTime Extension – Your Gateway to Cosmic Timekeeping!
+- **Choice-Based Quotes (240 Built-in + Custom)**:
+  - 8 curated offline categories (30 quotes each): Cosmic, Focus, Stoicism, Anime, Coding, Motivation, Mindfulness, Science — plus your own **Custom** quotes.
+  - Multi-select category chips, shuffle-bag rotation (avoids back-to-back repeats), **Quote of the Day**, and configurable auto-rotate timer.
+  - Previous/Next history, Favorites star & Favorites-Only mode, Copy to clipboard, optional live online quotes (`dummyjson.com`), and Quotes JSON import/export.
 
-Unleash the power of the universe every time you open a new tab with the GalaxyTime Extension. Immerse yourself in the celestial beauty of analog timekeeping, where time meets the cosmos in a seamless fusion of functionality and aesthetics. This innovative extension transforms your new tab into a captivating visual experience, allowing you to explore time with style.
+- **Modular Productivity Widgets**:
+  - **Weather**: Open-Meteo current conditions with 20-minute TTL cache, °C/°F toggle, manual refresh, and 7-day forecast modal showing feels-like, humidity, wind speed, and precipitation chance.
+  - **Focus Timer**: Drift-free timestamp Pomodoro timer supporting exact custom durations (`MM:SS`), optional completion chime (Web Audio API), and opt-in auto-fullscreen.
+  - **Editable Quick Shortcuts**: Add, edit, reorder, and delete shortcuts with crisp built-in brand SVG logos (Gmail, Calendar, Docs, Drive, Maps, YouTube, GitHub, etc.), favicon fallback for custom sites, and clean edit mode.
+  - **Notes & Tasks**: Multi-tab sticky notes (safe Selection/Range toolbar, toggleable search, live word/char count, `.md`/`.txt` export, inline delete) and Todo checklist (All/Active/Done filters, priority dots, inline editing, plus synced Slide 1 reminders with left checkboxes, `×` dismiss, and 12h auto-hide after completion).
+  - **Japanese Study Sanctuary (Slide 3)**: Clean, distraction-free study view with live digital clock & date at top, quiet `Study` / `Quiz` / `Deck` tabs, hover-reveal card actions, and zero hardcoded local cards — download full **JLPT `N5`–`N1` packs** on demand from OpenJLPT, sync via **AnkiConnect**, or import `.txt`/`.tsv`/`.csv`/`.json` decks. All filtering (`Kanji`/`Vocab`, levels, topics, hints, stories) lives cleanly inside **Customize** and **Deck**.
+  - **Default Screen & Clock Glimpse**: Choose whether new tabs open straight to **Clock**, **Workspace**, or **Study** in **Settings → Appearance → Default Screen**. On the Clock slide, a subtle bottom-left pill previews pending cards (`due` / `new`) and jumps right into Study.
+  - **Kanji Heatmap & Stories**: Direct **View Kanji ↗** links (`kanjiheatmap.com/?open=<kanji>`) on every kanji card and editable memory **Story** fields on vocab cards.
+  - **Anki Integration (Both Live Sync & Offline Export)**:
+    - **AnkiConnect Live Sync** (`http://127.0.0.1:8765`, add-on `2055492159`): pick any Anki deck, auto-map note fields, pull cards and media (`retrieveMediaFile` cached in IndexedDB) for offline use, and push `Again`/`Hard`/`Good`/`Easy` ratings straight back to Anki Desktop.
+    - **Anki `.txt` / `.tsv` / `.csv` Import Mapper**: reads Anki `#separator:` metadata, preserves `[sound:...]` / `<img>` / `<video>` media refs, strips HTML safely, extracts furigana, skips duplicates, and lets you map columns with a live preview before importing.
+  - **Rich Card Media (Images, GIFs, Audio, Video)**: attach local files (stored in IndexedDB — no 10 MB `chrome.storage.local` bloat), safe `https://` URLs, or bulk-import matching files from Anki's `collection.media` folder. Includes image zoom lightbox, inline audio/video players, and native audio priority with Web Speech `ja-JP` fallback.
+  - **Full JLPT N5–N1 Packs (OpenJLPT v0.3.0)**: on-demand offline download cached in IndexedDB — **7,811 vocab + 2,383 kanji** with Tatoeba examples & furigana (zero hardcoded cards in the extension bundle). *(Data: [evanclan/OpenJLPT](https://github.com/evanclan/OpenJLPT), CC BY-SA 4.0 — JMdict, KANJIDIC2, Tatoeba, Jonathan Waller.)*
+  - **Full-Screen Slides & Custom Context Menu**: Switch smoothly between **Clock**, **Workspace**, and **Study** via the hover-expandable bottom pill, edge arrows, `←`/`→` keys, or trackpad/touch swipe. Right-click anywhere (outside inputs) for quick actions and Quote Settings.
 
-Key Features:
+- **Sync, Backup & Keyboard Shortcuts**:
+  - Optional `chrome.storage.sync` for lightweight preferences across Chrome profiles (notes, tasks, and study progress stay local).
+  - Complete JSON backup export & validated import (v2 schema — includes all settings, notes, todos, quotes, shortcuts, Japanese SRS progress, custom cards/decks, Anki config, and installed OpenJLPT pack list for automatic re-download on restore).
+  - **Automatic Daily System Backup**: once per day, saves a rolling **14-day snapshot vault** in IndexedDB and silently exports `Downloads/CosmicClockBackups/cosmic-clock-backup-YYYY-MM-DD.json` (`chrome.downloads`, toggleable in **Settings → Backup**), plus automatic pre-import and pre-reset safety snapshots.
+  - Keyboard shortcuts: `,` Settings, `Q` Next Quote, `F` Focus Start/Pause, `←`/`→` Switch slides, `Space` Flip card (on Study slide), `Esc` Close overlays.
 
-    1.Analog Elegance: Witness the beauty of analog timekeeping with a sophisticated and visually stunning analog clock that graces your new tab. Say goodbye to mundane digital displays and embrace the timeless charm of classic clock faces.
+## Architecture
 
-    2.Eight Cosmic Clock Themes: Choose from a selection of eight mesmerizing clock themes inspired by galaxies and orbits. Each theme is a unique masterpiece, capturing the essence of celestial wonders and bringing a touch of cosmic allure to your browsing experience.
+- `boot.js`: External synchronous FOUC-prevention script (Manifest V3 CSP compliant).
+- `styles/`: Modular CSS imported via `style.css` (`themes`, `base`, `clock`, `dashboard`, `widgets`, `productivity`, `settings`, `overlays`, `frameless`, `slides`, `study`).
+- `src/`: Native ES modules (zero build step) split into `config/`, `data/quotes/`, `data/japanese/`, `services/`, `utils/`, `ui/`, and `widgets/`.
 
-    3.Galactic Inspiration: Immerse yourself in the inspiration drawn from galaxies and orbits, as each theme reflects the cosmic dance of celestial bodies. Whether it's the swirling majesty of spiral galaxies or the precision of orbital paths, every theme tells a story of the vastness beyond.
+## Install Unpacked
 
-    4.Personalization: Tailor your experience by selecting the theme that resonates with you the most. Whether you prefer the mystique of deep space or the grace of orbiting planets, GalaxyTime allows you to make your browsing environment uniquely yours.
+1. Open `chrome://extensions/` and enable **Developer mode**.
+2. Click **Load unpacked** and select this repository folder.
 
-    5.Seamless Integration: Enjoy the convenience of an extension that seamlessly integrates into your daily routine. With GalaxyTime, checking the time becomes a delightful and visually enriching experience, making every new tab a cosmic journey.
+## Package for Chrome Web Store
 
-## Deployment
+Run:
 
-To Install Extension 
+```powershell
+.\package-extension.ps1
+```
 
-To install a Chrome extension from a GitHub repository, you can follow these general steps:
+Outputs `cosmic-clock-tab-v2.1.0.zip` excluding git metadata, temporary assets, and legacy files.
 
-    1. Download the Extension Files:
-        - Go to the GitHub repository containing the Chrome extension.
-        - Look for a "Code" button on the repository page, usually in green. Click on it, and you'll see an option to download a ZIP file of the repository.
-
-    2. Extract the ZIP File:
-        - After downloading the ZIP file, extract its contents to a folder on your computer.
-
-    3. Enable Developer Mode in Chrome:
-        - Open Google Chrome and type `chrome://extensions/` in the address bar.
-        - Enable "Developer mode" by toggling the switch in the upper-right corner of the extensions page.
-
-    4. Load the Extension:
-        - Click on the "Load unpacked" button that appears after enabling Developer mode.
-        - Navigate to the folder where you extracted the extension files and select the folder.
-
-    5. Confirm Installation:
-        - The extension should now be loaded into Chrome. You'll see its icon in the toolbar, and it will be listed on the extensions page.
-
-    6. Update the Extension (if necessary):
-        - If there are updates to the extension in the GitHub repository, you may need to repeat these steps with the updated files.
-
-
-
-
-## Authors
-
+## Author
 
 - [@sudarshankakde](https://www.github.com/sudarshankakde)
-
-
-## Screenshots
-
-![App Screenshot](/temp.jpg)
-

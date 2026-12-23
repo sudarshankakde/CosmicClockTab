@@ -1,0 +1,379 @@
+/* Slide 3 — Immersive, Low-Clutter Japanese Study Sanctuary */
+.slide-study {
+  padding: clamp(24px, 4vh, 46px) clamp(20px, 4vw, 56px) 74px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(14px, 2.4vh, 22px);
+}
+
+body.study-hidden .slide-study,
+body.study-hidden .study-dot,
+body.widgets-disabled .slide-study {
+  display: none !important;
+}
+
+/* Serene Centered Clock + Minimal Controls */
+.jp-hero {
+  width: min(720px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.jp-hero-clock {
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  opacity: 0.94;
+}
+
+.jp-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.jp-hero-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.jp-view-tabs {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--shade-3) 4.5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 9%, transparent);
+}
+
+.jp-cust-trigger {
+  padding: 6px 8px;
+  border-radius: 999px;
+}
+
+.jp-hero-progress {
+  width: min(360px, 78%);
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--shade-3) 10%, transparent);
+  overflow: hidden;
+}
+
+.jp-goal-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--shade-2);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jp-view-pane[hidden],
+.jp-card-stage[hidden],
+.jp-empty-card[hidden],
+.jp-icon-btn[hidden],
+.jp-front-hint[hidden],
+.jp-examples[hidden],
+.jp-quiz-stage[hidden],
+.jp-quiz-feedback[hidden],
+.jp-quiz-next[hidden] {
+  display: none !important;
+}
+
+.jp-pill {
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--shade-3);
+  opacity: 0.58;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s ease, opacity 0.2s ease, color 0.2s ease;
+}
+
+.jp-pill.is-active {
+  background: var(--shade-2);
+  color: var(--background);
+  opacity: 1;
+}
+
+.jp-view-pane {
+  width: min(760px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+/* Centered Distraction-Free 3D Flashcard */
+.jp-card-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-top: clamp(8px, 4vh, 36px);
+}
+
+.jp-flashcard {
+  width: min(580px, 100%);
+  height: 315px;
+  perspective: 1400px;
+  cursor: pointer;
+  outline: none;
+}
+
+.jp-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jp-flashcard.is-flipped .jp-card-inner {
+  transform: rotateY(180deg);
+}
+
+.jp-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 28px;
+  padding: 24px 28px;
+  background: color-mix(in srgb, var(--shade-3) 3.8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 10%, transparent);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+  display: flex;
+  flex-direction: column;
+}
+
+.jp-card-front {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.jp-card-back {
+  transform: rotateY(180deg);
+  justify-content: space-between;
+  gap: 12px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.jp-card-back::-webkit-scrollbar {
+  display: none;
+}
+
+.jp-card-meta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.jp-badge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--shade-3) 7%, transparent);
+  opacity: 0.72;
+}
+
+.jp-badge.is-level {
+  background: color-mix(in srgb, var(--shade-2) 20%, transparent);
+  opacity: 1;
+}
+
+.jp-mastery-badge[data-mastery="mastered"] { background: rgba(46, 204, 113, 0.2); color: #6ee7a8; }
+.jp-mastery-badge[data-mastery="learning"] { background: rgba(241, 196, 15, 0.18); color: #f6dc7a; }
+
+/* Fade card action icons calmly until hovered/focused */
+.jp-card-meta-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  opacity: 0.28;
+  transition: opacity 0.22s ease;
+}
+
+.jp-flashcard:hover .jp-card-meta-actions,
+.jp-flashcard:focus-within .jp-card-meta-actions {
+  opacity: 1;
+}
+
+.jp-icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--shade-3);
+  opacity: 0.68;
+  padding: 4px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.jp-icon-btn:hover,
+.jp-icon-btn.is-active {
+  opacity: 1;
+  background: color-mix(in srgb, var(--shade-3) 10%, transparent);
+}
+
+.jp-icon-btn.is-danger:hover {
+  color: #ff6b6b;
+  background: rgba(255, 92, 92, 0.14);
+}
+
+.jp-front-char {
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif;
+  font-size: clamp(3.6rem, 7.2vw, 5.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--shade-3);
+  text-align: center;
+}
+
+.jp-front-char.is-meaning {
+  font-family: inherit;
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  padding: 0 12px;
+}
+
+.jp-front-hint {
+  font-size: 0.96rem;
+  opacity: 0.64;
+  letter-spacing: 0.04em;
+}
+
+.jp-flip-prompt {
+  font-size: 0.68rem;
+  opacity: 0.36;
+  letter-spacing: 0.06em;
+}
+
+.jp-back-top {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--shade-3) 10%, transparent);
+  padding-bottom: 10px;
+}
+
+.jp-back-char {
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.jp-back-meaning {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--shade-3);
+}
+
+.jp-readings {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.jp-reading-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.jp-reading-tag {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--shade-3) 10%, transparent);
+  opacity: 0.7;
+  min-width: 48px;
+  text-align: center;
+}
+
+.jp-examples {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed color-mix(in srgb, var(--shade-3) 10%, transparent);
+}
+
+.jp-example-jp {
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.jp-example-sub {
+  font-size: 0.76rem;
+  opacity: 0.64;
+}
+
+/* Serene Pack-Install Empty State */
+.jp-empty-card {
+  width: min(500px, 100%);
+  margin-top: clamp(16px, 6vh, 48px);
+  padding: 36px 28px;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--shade-3) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 10%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.jp-empty-kanji {
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif;
+  font-size: 3.4rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.jp-empty-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.jp-empty-sub {
+  font-size: 0.84rem;
+  opacity: 0.62;
+  line-height: 1.45;
+  max-width: 380px;
+}
+
+.jp-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}

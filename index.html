@@ -4,113 +4,940 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Tab</title>
+    <title>Cosmic Clock</title>
+    <link rel="icon" type="image/png" href="icons/icon32.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body id="body" class="neo">
-    <div class="container">
-        <div class="sun">
-            <div class="time"><span id="currentHour">10</span><span id="currentMinute">50</span></div>
-        </div>
-        <div class="orbit-1">
+<body id="body" class="neo no-transition" data-active-slide="0">
+    <script src="boot.js"></script>
 
-        </div>
-        <div class="orbit-2">
+    <!-- Rotating Cosmic Nebula Glow Backdrop -->
+    <div class="cosmic-nebula-glow"></div>
 
-        </div>
-        <div class="orbit-3">
+    <!-- Dynamic Star Field -->
+    <div class="stars" id="starsContainer"></div>
 
+    <!-- Full-Screen Slides Viewport: Slide 1 (Clock) ↔ Slide 2 (Workspace) -->
+    <div class="slides-viewport" id="slidesViewport">
+        <div class="slides-track" id="slidesTrack">
+            <!-- Slide 1: Pure Cosmic Clock + Context + Quote + Shortcuts Dock -->
+            <section class="slide-panel slide-clock" id="slideClock" data-slide-panel="0" aria-label="Clock slide">
+                <div class="zone-top-left" id="zoneTopLeft">
+                    <div id="greetingBanner" class="greeting-banner widget-hidden">
+                        <span id="greetingText" class="greeting-text"></span>
+                    </div>
+
+                    <!-- Date Widget -->
+                    <div class="dashboard-widget" id="widget-date" data-widget="date">
+                        <section class="date-block feature-panel">
+                            <div class="widget-header"><span class="widget-title">Date</span></div>
+                            <span class="date-label">Today</span>
+                            <div id="currentDate" class="date-value"></div>
+                        </section>
+                    </div>
+
+                    <!-- Weather Widget -->
+                    <div class="dashboard-widget" id="widget-weather" data-widget="weather">
+                        <article class="weather-card feature-panel is-loading" data-widget-panel="weather" id="weatherWidgetCard">
+                            <div class="widget-header">
+                                <span class="widget-title">Weather</span>
+                                <div class="widget-header-actions">
+                                    <button id="weatherUnitToggleBtn" class="weather-unit-btn" type="button" title="Toggle Celsius/Fahrenheit">°C</button>
+                                    <button id="weatherManualRefreshBtn" class="widget-icon-btn" type="button" title="Refresh weather" aria-label="Refresh weather">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/></svg>
+                                    </button>
+                                    <button id="weatherLocationIcon" class="widget-icon-btn weather-loc-icon" type="button" title="Change location" aria-label="Change location">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M12.854.146a.5.5 0 0 0-.707 0L10.5 1.793 14.207 5.5l1.647-1.646a.5.5 0 0 0 0-.708l-3-3zm.646 6.061L9.793 2.5 3.293 9H3.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.207l6.5-6.5z"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="weather-row" id="weatherRowClickable" title="Click for 7-Day Forecast · Right-click for options">
+                                <div class="weather-skeleton-loader">
+                                    <div class="weather-skeleton-info">
+                                        <div class="weather-skeleton-line skeleton-loc"></div>
+                                        <div class="weather-skeleton-line skeleton-sum"></div>
+                                    </div>
+                                    <div class="weather-skeleton-temp">
+                                        <div class="weather-skeleton-circle"></div>
+                                        <div class="weather-skeleton-line skeleton-temp-num"></div>
+                                    </div>
+                                </div>
+                                <div class="weather-temp-block">
+                                    <div id="weatherGraphic" class="weather-graphic"></div>
+                                    <div id="weatherTemp" class="weather-temp">--°</div>
+                                </div>
+                                <div class="weather-info-block">
+                                    <div id="weatherSummary" class="weather-summary">Fetching forecast...</div>
+                                    <div id="weatherLocation" class="weather-location">Loading location</div>
+                                </div>
+                            </div>
+                            <div class="weather-controls widget-hidden" id="weatherControls">
+                                <input id="weatherCityInput" type="text" placeholder="Enter city" aria-label="City for weather">
+                                <button id="weatherRefreshButton" type="button">Update</button>
+                                <button id="weatherDetectBtn" type="button" title="Auto-detect location" aria-label="Auto-detect location">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/></svg>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Quiet Active Tasks List on Clock Slide (top-right, below Settings gear) -->
+                <div id="clockTodoList" class="clock-todo-list" aria-label="Active tasks" hidden></div>
+
+                <!-- Whisper-quiet pending study cards glimpse on Clock Slide (bottom-left) -->
+                <button type="button" id="clockStudyGlimpse" class="clock-study-glimpse" title="Open Japanese Study" hidden>
+                    <span id="clockStudyGlimpseDot" class="clock-study-dot"></span>
+                    <span id="clockStudyGlimpseText">0 due</span>
+                </button>
+
+                <div class="clock-stage" aria-label="Cosmic Clock">
+                    <div class="container">
+                        <div class="sun">
+                            <div class="time">
+                                <span id="currentHour">10</span>
+                                <div class="time-separator"></div>
+                                <span id="currentMinute">50</span>
+                                <span id="currentAmPm" class="time-ampm" hidden>AM</span>
+                            </div>
+                        </div>
+                        <div class="orbit-1" id="orbitRing1"></div>
+                        <div class="orbit-2" id="orbitRing2"></div>
+                        <div class="orbit-3" id="orbitRing3"></div>
+                        <div class="planet-1" id="hour"><div class="planet-body planet-hour"></div></div>
+                        <div class="planet-2" id="minute"><div class="planet-body planet-minute"></div></div>
+                        <div class="planet-3" id="second"><div class="planet-body planet-second"></div></div>
+                    </div>
+                </div>
+
+                <div class="zone-bottom" id="zoneBottom">
+                    <!-- Quotes Widget -->
+                    <div class="dashboard-widget" id="widget-quote" data-widget="quote">
+                        <section class="quote-card feature-panel" data-widget-panel="quote">
+                            <div class="widget-header">
+                                <span class="widget-title">Inspiration</span>
+                                <div class="widget-header-actions">
+                                    <button id="quotePrevBtn" class="widget-icon-btn" type="button" title="Previous quote" aria-label="Previous quote">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/></svg>
+                                    </button>
+                                    <button id="quoteFavBtn" class="widget-icon-btn" type="button" title="Save to favorites" aria-label="Favorite quote"></button>
+                                    <button id="quoteCopyBtn" class="widget-icon-btn" type="button" title="Copy quote" aria-label="Copy quote">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/><path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3z"/></svg>
+                                    </button>
+                                    <button id="quoteRefreshBtn" class="widget-icon-btn quote-refresh-btn" type="button" title="New quote (Q)" aria-label="Next quote">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="quote-meta-row">
+                                <span id="quoteCategoryBadge" class="quote-category-badge">Cosmic</span>
+                            </div>
+                            <div id="quoteText" class="quote-text">"Loading inspiration..."</div>
+                            <div id="quoteAuthor" class="quote-author"></div>
+                        </section>
+                    </div>
+
+                    <!-- Shortcuts Widget -->
+                    <div class="dashboard-widget" id="widget-shortcuts" data-widget="shortcuts">
+                        <section class="shortcuts-panel feature-panel" aria-label="Quick shortcuts" data-widget-panel="shortcuts">
+                            <div class="widget-header">
+                                <span class="widget-title">Shortcuts</span>
+                                <div class="widget-header-actions">
+                                    <button id="addShortcutBtn" class="widget-icon-btn" type="button" title="Add shortcut" aria-label="Add shortcut">+</button>
+                                    <button id="toggleShortcutEditBtn" class="widget-icon-btn" type="button" title="Edit shortcuts" aria-label="Edit shortcuts"></button>
+                                </div>
+                            </div>
+                            <div class="shortcut-grid" id="shortcutGrid"></div>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 2: Productive 3-Column Workspace -->
+            <section class="slide-panel slide-workspace" id="slideWorkspace" data-slide-panel="1" aria-label="Workspace slide" aria-hidden="true">
+                <header class="ws-header">
+                    <div class="ws-clock-hero">
+                        <div id="workspaceMiniClock" class="ws-big-clock">--:--</div>
+                        <div class="ws-header-sub">
+                            <span class="ws-title">Workspace</span>
+                            <span id="wsDateText" class="ws-meta-pill"></span>
+                            <span id="wsTaskProgress" class="ws-meta-pill">No tasks today</span>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="ws-grid">
+                    <!-- Focus Column -->
+                    <div class="ws-col ws-col-focus" id="slotWsFocus">
+                        <div class="dashboard-widget" id="widget-focus" data-widget="focus">
+                            <article class="focus-card feature-panel ws-surface" data-widget-panel="focus">
+                                <div class="ws-col-head">
+                                    <span class="ws-col-label">Focus</span>
+                                    <span id="wsFocusSessions" class="ws-col-stat">0 sessions today</span>
+                                </div>
+                                <div class="focus-mode-tabs" role="tablist" aria-label="Timer mode">
+                                    <button type="button" class="focus-mode-tab is-active" data-focus-mode-btn="focus">Focus</button>
+                                    <button type="button" class="focus-mode-tab" data-focus-mode-btn="shortBreak">Short</button>
+                                    <button type="button" class="focus-mode-tab" data-focus-mode-btn="longBreak">Long</button>
+                                </div>
+                                <div class="focus-main-row">
+                                    <div id="focusTimerDisplay" class="focus-timer">25:00</div>
+                                    <div class="focus-controls">
+                                        <button class="focus-action" data-focus-action="start" title="Start Focus (F)" type="button" aria-label="Start focus timer">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="m11.596 8.697-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393"/></svg>
+                                        </button>
+                                        <button class="focus-action" data-focus-action="pause" title="Pause Focus (F)" type="button" aria-label="Pause focus timer">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"/></svg>
+                                        </button>
+                                        <button class="focus-action" data-focus-action="reset" title="Reset Focus" type="button" aria-label="Reset focus timer">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/><path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="focusModeLabel" class="focus-mode">Focus session</div>
+                                <div class="focus-settings-row">
+                                    <div class="focus-presets">
+                                        <button type="button" data-focus-minutes="25">25m</button>
+                                        <button type="button" data-focus-minutes="15">15m</button>
+                                        <button type="button" data-focus-minutes="5">5m</button>
+                                    </div>
+                                    <div class="focus-custom-time">
+                                        <input type="text" id="focusCustomDuration" placeholder="MM:SS" title="Custom duration (e.g. 7:30)" aria-label="Custom focus duration">
+                                        <button type="button" id="focusCustomSetBtn">Set</button>
+                                    </div>
+                                </div>
+                                <div id="focusCustomError" class="focus-inline-error" role="alert" hidden></div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Tasks Column -->
+                    <div class="ws-col ws-col-tasks" id="slotWsTasks">
+                        <div class="dashboard-widget" id="widget-todo" data-widget="todo">
+                            <section class="todo-card feature-panel ws-surface" data-widget-panel="todo">
+                                <div class="ws-col-head">
+                                    <span class="ws-col-label">Tasks</span>
+                                    <span id="wsTaskCount" class="ws-col-stat">Clear</span>
+                                </div>
+                                <div class="todo-form">
+                                    <div id="todoInput" class="todo-input" contenteditable="true" placeholder="Add a task and hit Enter..."></div>
+                                    <div class="todo-input-toolbar">
+                                        <div class="todo-toolbar-formats">
+                                            <button type="button" class="todo-toolbar-btn" data-command="bold" title="Bold"><b>B</b></button>
+                                            <button type="button" class="todo-toolbar-btn" data-command="italic" title="Italic"><i>I</i></button>
+                                            <select id="todoPrioritySelect" class="todo-priority-select" aria-label="Task priority">
+                                                <option value="low">Low</option>
+                                                <option value="medium" selected>Med</option>
+                                                <option value="high">High</option>
+                                            </select>
+                                        </div>
+                                        <button type="button" class="todo-add-btn" id="todoAddBtn">Add</button>
+                                    </div>
+                                </div>
+                                <div class="todo-filter-bar">
+                                    <div class="todo-filters">
+                                        <button type="button" class="todo-filter-btn is-active" data-todo-filter="all">All</button>
+                                        <button type="button" class="todo-filter-btn" data-todo-filter="active">Active</button>
+                                        <button type="button" class="todo-filter-btn" data-todo-filter="done">Done</button>
+                                    </div>
+                                    <button type="button" id="todoClearCompletedBtn" class="todo-clear-btn" hidden>Clear done</button>
+                                </div>
+                                <div class="todo-list" id="todoListContainer"></div>
+                            </section>
+                        </div>
+                    </div>
+
+                    <!-- Notes Column -->
+                    <div class="ws-col ws-col-notes" id="slotWsNotes">
+                        <div class="dashboard-widget" id="widget-notes" data-widget="notes">
+                            <section class="notes-card feature-panel ws-surface" data-widget-panel="notes">
+                                <div class="ws-col-head">
+                                    <span class="ws-col-label">Notes</span>
+                                    <div class="ws-col-tools">
+                                        <button id="noteSearchToggleBtn" class="ws-tool-btn" type="button" title="Search notes" aria-label="Search notes">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.656a5.5 5.5 0 1 1 0-11 5.5 5.5 0 0 1 0 11z"/></svg>
+                                        </button>
+                                        <button type="button" id="noteExportMdBtn" class="ws-tool-btn" title="Download as Markdown">.md</button>
+                                        <button type="button" id="noteExportTxtBtn" class="ws-tool-btn" title="Download as text">.txt</button>
+                                    </div>
+                                </div>
+                                <div class="notes-search-row" id="noteSearchRow" hidden>
+                                    <input type="search" id="noteSearchInput" class="note-search-input" placeholder="Search notes..." aria-label="Search notes">
+                                </div>
+                                <div class="notes-tabs-row">
+                                    <div class="notes-tabs" id="notesTabsContainer"></div>
+                                    <button type="button" class="add-note-tab-btn" id="addNoteTabBtn" title="Add New Note">+</button>
+                                </div>
+                                <div id="noteDeleteConfirm" class="note-delete-confirm" hidden></div>
+                                <div class="notes-toolbar">
+                                    <button type="button" class="toolbar-btn" data-command="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+                                    <button type="button" class="toolbar-btn" data-command="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+                                    <button type="button" class="toolbar-btn" data-command="underline" title="Underline (Ctrl+U)"><u>U</u></button>
+                                    <button type="button" class="toolbar-btn" data-command="strikeThrough" title="Strike"><s>S</s></button>
+                                    <button type="button" class="toolbar-btn" data-command="insertUnorderedList" title="Bullet List">•</button>
+                                    <button type="button" class="toolbar-btn" data-command="insertOrderedList" title="Numbered List">1.</button>
+                                    <button type="button" class="toolbar-btn" data-command="removeFormat" title="Clear Formatting">Tx</button>
+                                </div>
+                                <input type="text" id="noteTitleInput" class="note-title-input" placeholder="Untitled Note..." aria-label="Note Title">
+                                <div id="notesEditor" class="notes-editor" contenteditable="true" placeholder="Capture thoughts, plans, or snippets..."></div>
+                                <div class="notes-footer">
+                                    <span id="noteStats">0 words · 0 chars</span>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ws-empty-msg">All workspace widgets are turned off. Enable them in Settings.</div>
+            </section>
+
+            <!-- Slide 3: Immersive Japanese Study Sanctuary -->
+            <section class="slide-panel slide-study" id="slideStudy" data-slide-panel="2" aria-label="Japanese study slide" aria-hidden="true">
+                <header class="jp-hero">
+                    <div id="studyMiniClock" class="ws-big-clock jp-hero-clock">10:50 AM</div>
+                    <div class="jp-hero-meta">
+                        <span id="studyDateText" class="ws-meta-pill"></span>
+                        <span id="jpStatDue" class="ws-meta-pill">0 due</span>
+                        <span id="jpStatStreak" class="ws-meta-pill">0d streak</span>
+                        <span id="jpGoalLabel" class="ws-meta-pill">0/20 today</span>
+                    </div>
+                    <div class="jp-hero-nav">
+                        <div class="jp-view-tabs" role="tablist" aria-label="Study modes">
+                            <button type="button" class="jp-pill is-active" data-jp-view="study" role="tab">Study</button>
+                            <button type="button" class="jp-pill" data-jp-view="quiz" role="tab">Quiz</button>
+                            <button type="button" class="jp-pill" data-jp-view="deck" role="tab">Deck</button>
+                        </div>
+                        <button type="button" id="jpCustomizeBtn" class="ws-tool-btn jp-cust-trigger" title="Study preferences, levels &amp; packs" aria-label="Customize study deck"></button>
+                    </div>
+                    <div class="jp-goal-track jp-hero-progress"><div id="jpGoalProgress" class="jp-goal-fill"></div></div>
+                </header>
+
+                <!-- View 1: Calm Distraction-Free Flashcards -->
+                <div id="jpViewStudy" class="jp-view-pane">
+                    <div id="jpCardStage" class="jp-card-stage">
+                        <div id="jpFlashcard" class="jp-flashcard" role="button" tabindex="0" aria-label="Flip flashcard (Space)">
+                            <div class="jp-card-inner">
+                                <!-- Front -->
+                                <div class="jp-card-face jp-card-front">
+                                    <div class="jp-card-meta">
+                                        <span id="jpCardType" class="jp-badge">Kanji</span>
+                                        <span id="jpCardLevel" class="jp-badge is-level">N5</span>
+                                        <span id="jpCardMastery" class="jp-badge jp-mastery-badge" data-mastery="new">new</span>
+                                        <span id="jpCardSource" class="jp-badge jp-anki-badge" hidden>Anki</span>
+                                        <div class="jp-card-meta-actions">
+                                            <button type="button" id="jpSpeakBtn" class="jp-icon-btn" title="Pronounce (audio or speech)" aria-label="Pronounce"></button>
+                                            <button type="button" id="jpMediaBtn" class="jp-icon-btn" title="Attach image, GIF, audio, or video" aria-label="Attach media"></button>
+                                            <button type="button" id="jpStarBtn" class="jp-icon-btn" title="Bookmark card" aria-label="Bookmark"></button>
+                                            <button type="button" id="jpExcludeBtn" class="jp-icon-btn" title="Hide from active deck" aria-label="Exclude card"></button>
+                                            <button type="button" id="jpEditCustomBtn" class="jp-icon-btn" title="Edit custom card" aria-label="Edit custom card" hidden></button>
+                                            <button type="button" id="jpDeleteCustomBtn" class="jp-icon-btn is-danger" title="Delete custom card" aria-label="Delete custom card" hidden></button>
+                                        </div>
+                                    </div>
+                                    <div id="jpFrontMedia" class="jp-front-media" hidden></div>
+                                    <div id="jpFrontChar" class="jp-front-char" lang="ja">日</div>
+                                    <div id="jpFrontHint" class="jp-front-hint" lang="ja"></div>
+                                    <div class="jp-flip-prompt">Space to reveal · Right-click for more</div>
+                                </div>
+                                <!-- Back -->
+                                <div class="jp-card-face jp-card-back">
+                                    <div class="jp-back-top">
+                                        <span id="jpBackChar" class="jp-back-char" lang="ja">日</span>
+                                        <span id="jpBackMeaning" class="jp-back-meaning">Sun / Day</span>
+                                        <a id="jpViewKanjiLink" class="ws-tool-btn jp-view-kanji-btn" href="https://kanjiheatmap.com/" target="_blank" rel="noopener noreferrer" hidden>View Kanji ↗</a>
+                                    </div>
+                                    <div id="jpBackReadings" class="jp-readings" lang="ja"></div>
+                                    <div id="jpBackStory" class="jp-story-box" hidden>
+                                        <span class="jp-story-label">Story</span>
+                                        <span id="jpBackStoryText" class="jp-story-text"></span>
+                                    </div>
+                                    <div id="jpBackExamples" class="jp-examples"></div>
+                                    <div id="jpBackMedia" class="jp-back-media" hidden></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="jpRatingBar" class="jp-rating-bar" aria-label="Rate recall">
+                            <button type="button" class="jp-rate-btn is-again" data-jp-rate="again"><span>Again</span><span class="jp-rate-sub">Now</span></button>
+                            <button type="button" class="jp-rate-btn is-hard" data-jp-rate="hard"><span>Hard</span><span class="jp-rate-sub">12h</span></button>
+                            <button type="button" class="jp-rate-btn is-good" data-jp-rate="good"><span>Good</span><span class="jp-rate-sub">1d</span></button>
+                            <button type="button" class="jp-rate-btn is-easy" data-jp-rate="easy"><span>Easy</span><span class="jp-rate-sub">4d</span></button>
+                        </div>
+
+                        <div class="jp-nav-row">
+                            <button type="button" id="jpPrevBtn" class="ws-tool-btn">← Prev</button>
+                            <span id="jpCardCounter" class="jp-card-counter">0 / 0</span>
+                            <button type="button" id="jpFlipBtn" class="ws-tool-btn">Flip</button>
+                            <button type="button" id="jpNextBtn" class="ws-tool-btn">Next →</button>
+                        </div>
+                    </div>
+
+                    <div id="jpEmptyState" class="jp-empty-card" hidden>
+                        <div class="jp-empty-kanji" lang="ja">学</div>
+                        <div id="jpEmptyTitle" class="jp-empty-title">No study packs installed yet</div>
+                        <div id="jpEmptySub" class="jp-empty-sub">Download JLPT N5–N1 packs from OpenJLPT, sync Anki Desktop, or import a deck file to begin.</div>
+                        <div id="jpEmptyActions" class="jp-empty-actions">
+                            <button type="button" id="jpEmptyPacksBtn" class="app-modal-btn is-primary">Download JLPT Packs</button>
+                            <button type="button" id="jpEmptyAnkiBtn" class="ws-tool-btn">Connect Anki</button>
+                            <button type="button" id="jpEmptyAddBtn" class="ws-tool-btn">+ Add Card</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View 2: Multiple-Choice Quiz -->
+                <div id="jpViewQuiz" class="jp-view-pane" hidden>
+                    <div id="jpQuizStage" class="jp-quiz-stage">
+                        <div class="jp-quiz-card">
+                            <div class="jp-quiz-top">
+                                <span id="jpQuizMeta" class="jp-badge is-level">N5 · Kanji</span>
+                                <span id="jpQuizScore" class="ws-meta-pill">Score: 0/0</span>
+                            </div>
+                            <div id="jpQuizPrompt" class="jp-quiz-prompt" lang="ja">日</div>
+                            <div id="jpQuizHint" class="jp-front-hint" lang="ja"></div>
+                        </div>
+                        <div id="jpQuizOptions" class="jp-quiz-options"></div>
+                        <div id="jpQuizFeedback" class="jp-quiz-feedback" hidden></div>
+                        <button type="button" id="jpQuizNextBtn" class="ws-tool-btn jp-quiz-next" hidden>Next Question (Space)</button>
+                    </div>
+                    <div id="jpQuizEmpty" class="jp-empty-state" hidden>
+                        Add or enable cards in the Deck tab to start a quiz.
+                    </div>
+                </div>
+
+                <!-- View 3: Deck Manager (Anki-like Deck Strip + Paginated Card Browser) -->
+                <div id="jpViewDeck" class="jp-view-pane jp-deck-pane" hidden>
+                    <div id="jpDeckStrip" class="jp-deck-strip" aria-label="Study decks"></div>
+                    <div class="jp-deck-note">No built-in cards are stored locally. Download full OpenJLPT packs (N5–N1), sync AnkiConnect, or import a file.</div>
+                    <div class="jp-mgr-controls">
+                        <input type="search" id="jpMgrSearch" class="app-modal-input jp-mgr-search" placeholder="Search kanji, kana, romaji, or meaning...">
+                        <select id="jpMgrLevelFilter" class="jp-mgr-filter" aria-label="Filter by deck"></select>
+                        <select id="jpMgrTypeFilter" class="jp-mgr-filter" aria-label="Filter by type">
+                            <option value="all">All types</option>
+                            <option value="kanji">Kanji</option>
+                            <option value="vocab">Vocab</option>
+                        </select>
+                        <select id="jpMgrStatusFilter" class="jp-mgr-filter" aria-label="Filter by status">
+                            <option value="all">All status</option>
+                            <option value="active">Included</option>
+                            <option value="excluded">Excluded</option>
+                            <option value="starred">Starred</option>
+                            <option value="custom">Custom</option>
+                            <option value="anki">Anki</option>
+                            <option value="media">With Media</option>
+                        </select>
+                    </div>
+                    <div class="jp-mgr-bar">
+                        <span id="jpMgrCount" class="ws-col-stat">0/0 active</span>
+                        <div class="jp-mgr-bar-actions">
+                            <button type="button" id="jpMgrIncludeAllBtn" class="ws-tool-btn">Include shown</button>
+                            <button type="button" id="jpMgrExcludeAllBtn" class="ws-tool-btn">Exclude shown</button>
+                            <button type="button" id="jpMgrAnkiBtn" class="ws-tool-btn">Sync Anki</button>
+                            <button type="button" id="jpMgrPacksBtn" class="ws-tool-btn">Full Packs</button>
+                            <button type="button" id="jpMgrAddDeckBtn" class="ws-tool-btn">+ Deck</button>
+                            <button type="button" id="jpMgrAddCardBtn" class="ws-tool-btn">+ Card</button>
+                        </div>
+                    </div>
+                    <div id="jpMgrList" class="jp-mgr-list"></div>
+                </div>
+            </section>
         </div>
-        <div class="planet-1" id="hour">
-            <div class="orbit-planet-1"></div>
-            <div class="orbit-planet-2"></div>
-            <div class="orbit-planet-3"></div>
-        </div>
-        <div class="planet-2" id="minute">
-            <div class="orbit-planet-1"></div>
-            <div class="orbit-planet-2"></div>
-            <div class="orbit-planet-3"></div>
-        </div>
-        <div class="planet-3" id="second">
-            <div class="orbit-planet-1"></div>
-            <div class="orbit-planet-2"></div>
-            <div class="orbit-planet-3"></div>
-        </div>
+
+        <!-- Subtle Edge Navigation Arrows -->
+        <button type="button" id="slidePrevBtn" class="slide-edge-btn is-prev" aria-label="Clock slide (Left arrow)" title="Clock (←)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/></svg>
+        </button>
+        <button type="button" id="slideNextBtn" class="slide-edge-btn is-next" aria-label="Workspace slide (Right arrow)" title="Workspace (→)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/></svg>
+        </button>
+
+        <!-- Minimal Dots that expand into a Quick Label Switcher on Hover -->
+        <nav class="slides-nav" id="slidesNav" role="tablist" aria-label="Dashboard slides">
+            <button type="button" class="slide-dot is-active" data-slide-dot="0" role="tab" aria-selected="true" aria-label="Clock">
+                <span class="slide-dot-label">Clock</span>
+            </button>
+            <button type="button" class="slide-dot" data-slide-dot="1" role="tab" aria-selected="false" aria-label="Workspace">
+                <span class="slide-dot-label">Workspace</span>
+            </button>
+            <button type="button" class="slide-dot study-dot" data-slide-dot="2" role="tab" aria-selected="false" aria-label="Japanese Study">
+                <span class="slide-dot-label">Study</span>
+            </button>
+        </nav>
     </div>
-    <div class="stars">
-        <div class="star"></div>
-        <div class="star"></div>
-        <div class="star"></div>
-        <div class="star"></div>
-        <div class="star"></div>
-        <div class="star"></div>
-        <div class="star"></div>
-        <div class="star"></div>
-        <div class="star"></div>
-        <div class="star"></div>
-        <div class="star"></div>
-        <div class="star"></div>
-        <div class="star"></div>
-        <div class="star"></div>
-        <div class="star"></div>
-    </div>
+
+    <!-- Floating Settings Panel (4 Clean Tabs: Appearance, Widgets, Clock, Backup) -->
     <div id="setting">
-        <div id="settingIcon" data-event="closed">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-sliders"
-                viewBox="0 0 16 16">
-                <path fill-rule="evenodd"
-                    d="M11.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M9.05 3a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0V3zM4.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M2.05 8a2.5 2.5 0 0 1 4.9 0H16v1H6.95a2.5 2.5 0 0 1-4.9 0H0V8zm9.45 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m-2.45 1a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0v-1z" />
+        <button id="settingIcon" type="button" data-event="closed" title="Settings (,)" aria-label="Open Settings">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M11.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M9.05 3a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0V3zM4.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M2.05 8a2.5 2.5 0 0 1 4.9 0H16v1H6.95a2.5 2.5 0 0 1-4.9 0H0V8zm9.45 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m-2.45 1a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0v-1z"/>
             </svg>
-        </div>
-        <div id="settingBar">
-            <div id="items">
-                <span class="settingItem" data-theme="neo">
-                    <b>Neo</b>
-                </span>
-                <span class="settingItem" data-theme="ocean"><b>Ocean</b></span>
-<span class="settingItem" data-theme="sunset"><b>Sunset</b></span>
-<span class="settingItem" data-theme="forest"><b>Forest</b></span>
-<span class="settingItem" data-theme="sakura"><b>Sakura</b></span>
-<span class="settingItem" data-theme="cyberpunk"><b>Cyber</b></span>
-<span class="settingItem" data-theme="paper"><b>Paper</b></span>
+        </button>
 
-                <span class="settingItem" data-theme="green">
-                    <b>Green</b>
-                </span>
-                <span class="settingItem" data-theme="gray">
-                    <b>Gray</b>
-                </span>
-                <span class="settingItem" data-theme="sky">
-                    <b>sky</b>
-                </span>
-                <span class="settingItem" data-theme="neon">
-                    <b>Neon</b>
-                </span>
-                <span class="settingItem" data-theme="warm">
-                    <b>warm</b>
-                </span>
-                <span class="settingItem" data-theme="coffee">
-                    <b>coffee</b>
-                </span>
-                <span class="settingItem" data-theme="dark">
-                    <b>dark</b>
-                </span>
-                
+        <div id="settingBar" aria-label="Settings panel">
+            <div class="settings-topbar">
+                <button class="settings-tab is-active" type="button" data-settings-tab="appearance" title="Themes">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M12.433 10.07C14.133 10.585 16 11.15 16 8a8 8 0 1 0-8 8c1.996 0 1.826-1.504 1.649-3.08-.124-1.101-.252-2.237.351-2.92.465-.527 1.42-.237 2.433.07M8 5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m4.5 3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3M5 6.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0m.5 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/></svg>
+                </button>
+                <button class="settings-tab" type="button" data-settings-tab="widgets" title="Widgets">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M0 1a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1zm9 0a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1zm0 9a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1z"/></svg>
+                </button>
+                <button class="settings-tab" type="button" data-settings-tab="clock" title="Clock & Display">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/></svg>
+                </button>
+                <button class="settings-tab" type="button" data-settings-tab="backup" title="Sync & Backup">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="currentColor" viewBox="0 0 16 16"><path d="M8 1a5 5 0 0 0-4.546 2.916A4 4 0 0 0 4 12h8a3.5 3.5 0 0 0 .938-6.87A5.002 5.002 0 0 0 8 1zm.5 4.5V9.793l1.146-1.147a.5.5 0 0 1 .708.708l-2 2a.5.5 0 0 1-.708 0l-2-2a.5.5 0 0 1 .708-.708L7.5 9.793V5.5a.5.5 0 0 1 1 0z"/></svg>
+                </button>
             </div>
-            <hr>
-            <div id="formate_input">
-                <input type="checkbox" name="formate" id="formate"
-                    style="height: 20px;width: 20px;border-radius: 10px;">
-                <label for="formate">24 hour</label>
-            </div>
-            <hr>
-            <div class="Credit"><a href="https://sudarshan_kakde.bio.link/">@sudarshan_kakde_</a></div>
-            </span>
-        </div>
 
+            <!-- Appearance Pane -->
+            <div class="settings-pane" data-settings-panel="appearance">
+                <div class="settings-heading">Theme (15)</div>
+                <div id="items" class="theme-grid"></div>
+                <label class="settings-toggle">
+                    <span>Show Card Backgrounds</span>
+                    <input type="checkbox" id="toggleShowCardBg">
+                </label>
+                <div class="settings-heading">Default Screen</div>
+                <div class="settings-select-group">
+                    <button type="button" class="settings-select-btn" data-default-slide="0">Clock</button>
+                    <button type="button" class="settings-select-btn" data-default-slide="1">Workspace</button>
+                    <button type="button" class="settings-select-btn" data-default-slide="2">Study</button>
+                </div>
+                <hr class="settings-divider">
+                <div class="settings-heading">Greeting Banner</div>
+                <label class="settings-toggle">
+                    <span>Show Greeting</span>
+                    <input type="checkbox" id="toggleGreeting" checked>
+                </label>
+                <div class="settings-input-row" id="greetingNameRow">
+                    <span>Your Name</span>
+                    <input type="text" id="greetingNameInput" class="settings-text-input" placeholder="Optional" maxlength="40">
+                </div>
+            </div>
+
+            <!-- Widgets Pane (simple on/off toggles) -->
+            <div class="settings-pane" data-settings-panel="widgets" hidden>
+                <div class="settings-heading">Widgets</div>
+                <label class="settings-toggle">
+                    <span><strong>All Widgets</strong></span>
+                    <input type="checkbox" id="toggleWidgetsGlobal">
+                </label>
+                <hr class="settings-divider">
+                <div id="widgetsSubSettings" class="widgets-sub-settings">
+                    <div class="settings-heading">Show / Hide</div>
+                    <label class="settings-toggle"><span>Date</span><input type="checkbox" data-widget-toggle="date" checked></label>
+                    <label class="settings-toggle"><span>Inspiration Quote</span><input type="checkbox" data-widget-toggle="quote" checked></label>
+                    <label class="settings-toggle"><span>Weather</span><input type="checkbox" data-widget-toggle="weather" checked></label>
+                    <label class="settings-toggle"><span>Shortcuts Dock</span><input type="checkbox" data-widget-toggle="shortcuts" checked></label>
+                    <label class="settings-toggle"><span>Focus Timer</span><input type="checkbox" data-widget-toggle="focus" checked></label>
+                    <label class="settings-toggle"><span>Tasks</span><input type="checkbox" data-widget-toggle="todo" checked></label>
+                    <label class="settings-toggle"><span>Notes</span><input type="checkbox" data-widget-toggle="notes" checked></label>
+                    <label class="settings-toggle"><span>Japanese Study Slide</span><input type="checkbox" id="toggleStudySlide" checked></label>
+
+                    <div class="settings-heading">Weather Units</div>
+                    <div class="settings-select-group is-two-col">
+                        <button type="button" class="settings-select-btn" data-weather-unit="celsius">Celsius (°C)</button>
+                        <button type="button" class="settings-select-btn" data-weather-unit="fahrenheit">Fahrenheit (°F)</button>
+                    </div>
+
+                    <div class="settings-heading">Focus Options</div>
+                    <label class="settings-toggle"><span>Completion Chime</span><input type="checkbox" id="toggleFocusSound" checked></label>
+                    <label class="settings-toggle"><span>Auto-Fullscreen</span><input type="checkbox" id="toggleFocusFullscreen" checked></label>
+                </div>
+            </div>
+
+            <!-- Clock Pane -->
+            <div class="settings-pane" data-settings-panel="clock" hidden>
+                <div class="settings-heading">Clock Details</div>
+                <label class="settings-toggle"><span>Show Second Hand</span><input type="checkbox" id="toggleSecondHand" checked></label>
+                <label class="settings-toggle"><span>Twinkling Stars</span><input type="checkbox" id="toggleStars" checked></label>
+                <label id="formate_input" class="settings-toggle"><span>24-Hour Clock</span><input type="checkbox" name="formate" id="formate"></label>
+                <label class="settings-toggle"><span>Show AM / PM</span><input type="checkbox" id="toggleAmPm" checked></label>
+                <label class="settings-toggle"><span>Digital-Only Mode</span><input type="checkbox" id="toggleMinimalClock"></label>
+                <label class="settings-toggle"><span>Minimal Zen Mode</span><input type="checkbox" id="toggleZenMode"></label>
+
+                <div class="settings-heading">Orbit Ring Style</div>
+                <div class="settings-select-group" id="orbitStyleSelector">
+                    <button type="button" class="settings-select-btn" data-orbit-style="dashed">Dashed</button>
+                    <button type="button" class="settings-select-btn" data-orbit-style="solid">Solid</button>
+                    <button type="button" class="settings-select-btn" data-orbit-style="dotted">Dotted</button>
+                </div>
+
+                <div class="settings-heading">Cosmic Dimensions</div>
+                <div class="settings-slider-row"><span>Planet Size</span><input type="range" id="sliderPlanetSize" min="12" max="24" value="16" step="1"></div>
+                <div class="settings-slider-row"><span>Orbit Line</span><input type="range" id="sliderOrbitThickness" min="0.5" max="5" value="1.5" step="0.5"></div>
+                <div class="settings-slider-row"><span>Sun Size</span><input type="range" id="sliderSunSize" min="95" max="150" value="110" step="5"></div>
+                <div class="settings-slider-row"><span>Font Scale</span><input type="range" id="sliderClockFontScale" min="0.8" max="1.4" value="1" step="0.05"></div>
+                <div class="settings-slider-row"><span>Star Density</span><input type="range" id="sliderStarDensity" min="5" max="100" value="35" step="5"></div>
+            </div>
+
+            <!-- Sync & Backup Pane -->
+            <div class="settings-pane" data-settings-panel="backup" hidden>
+                <div class="settings-heading">Storage Sync</div>
+                <label class="settings-toggle">
+                    <span>Chrome Profile Sync</span>
+                    <input type="checkbox" id="toggleCloudSync">
+                </label>
+                <div class="settings-note">Syncs preferences, themes, shortcuts, and quote choices across signed-in Chrome profiles. Notes and tasks remain local.</div>
+
+                <hr class="settings-divider">
+                <div class="settings-heading">Full Backup (JSON)</div>
+                <label class="settings-toggle">
+                    <span>Auto Daily System Backup</span>
+                    <input type="checkbox" id="toggleAutoDailyBackup" checked>
+                </label>
+                <div id="dailyBackupStatus" class="settings-note">Saves once/day to Downloads/CosmicClockBackups/ and 14-day vault.</div>
+                <div class="settings-action-row is-three-col">
+                    <button type="button" id="btnRunBackupNow" class="settings-action-btn">Backup Now</button>
+                    <button type="button" id="btnExportBackup" class="settings-action-btn">Export All</button>
+                    <label class="settings-action-btn file-btn-label">
+                        Import
+                        <input type="file" id="inputImportBackup" accept="application/json" hidden>
+                    </label>
+                </div>
+                <div class="settings-heading">Recent Snapshots (14-Day Vault)</div>
+                <div id="backupSnapshotsList" class="backup-snapshots-list"></div>
+
+                <hr class="settings-divider">
+                <div class="settings-heading">Keyboard Shortcuts</div>
+                <div class="shortcuts-hint">
+                    <kbd>←</kbd>/<kbd>→</kbd> Slides · <kbd>Space</kbd> Flip · <kbd>1</kbd>-<kbd>4</kbd> Rate/Quiz · <kbd>,</kbd> Settings · <kbd>Q</kbd> Quote · <kbd>F</kbd> Focus · <kbd>Esc</kbd> Close
+                </div>
+            </div>
+
+            <div class="settings-footer">
+                <button type="button" id="btnResetDefaults" class="settings-reset-btn">Reset Defaults</button>
+                <div class="Credit"><a href="https://sudarshan_kakde.bio.link/" target="_blank" rel="noreferrer">@sudarshan_kakde_</a></div>
+                <div class="settings-note">Right-click any widget for its options.</div>
+            </div>
+        </div>
     </div>
-    <script src="script.js"></script>
+
+    <!-- Dedicated Japanese Study Customization Modal -->
+    <div id="jpCustomizeModal" class="app-modal-backdrop" role="dialog" aria-modal="true" aria-label="Customize Japanese study">
+        <div class="app-modal-card quote-settings-modal-card jp-cust-modal-card">
+            <div class="quote-modal-header">
+                <div class="app-modal-title">Customize Study Deck</div>
+                <button id="closeJpCustomizeBtn" class="close-forecast-btn is-inline" type="button" title="Close" aria-label="Close study settings">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+                </button>
+            </div>
+
+            <div class="settings-heading-row">
+                <span class="settings-heading">Active Levels &amp; Decks</span>
+                <button type="button" id="jpCustAddDeckBtn" class="mini-icon-btn">+ Deck</button>
+            </div>
+            <div id="jpCustLevels" class="quote-category-grid"></div>
+
+            <div class="settings-heading">Topics</div>
+            <div id="jpCustTopics" class="quote-category-grid"></div>
+
+            <div class="settings-heading">Card Type</div>
+            <div class="settings-select-group">
+                <button type="button" class="settings-select-btn" data-jp-mode="all">All</button>
+                <button type="button" class="settings-select-btn" data-jp-mode="kanji">Kanji</button>
+                <button type="button" class="settings-select-btn" data-jp-mode="vocab">Vocab</button>
+            </div>
+
+            <div class="settings-heading">Card Pool</div>
+            <div class="jp-cust-btn-grid">
+                <button type="button" class="settings-select-btn" data-jp-pool="all">All</button>
+                <button type="button" class="settings-select-btn" data-jp-pool="due">Due</button>
+                <button type="button" class="settings-select-btn" data-jp-pool="new">New</button>
+                <button type="button" class="settings-select-btn" data-jp-pool="starred">Starred</button>
+                <button type="button" class="settings-select-btn" data-jp-pool="custom">Custom</button>
+                <button type="button" class="settings-select-btn" data-jp-pool="anki">Anki</button>
+            </div>
+
+            <div class="settings-input-row">
+                <span>Queue Order</span>
+                <select id="jpSortOrderSelect" class="jp-mgr-filter">
+                    <option value="level">Level-wise (N5 → N1)</option>
+                    <option value="due">Overdue &amp; Learn</option>
+                    <option value="newFirst">New First</option>
+                    <option value="reviewFirst">Reviews First</option>
+                    <option value="random">Random</option>
+                    <option value="alpha">Kanji Order</option>
+                </select>
+            </div>
+
+            <div class="settings-heading">Flashcard Front</div>
+            <div class="settings-select-group">
+                <button type="button" class="settings-select-btn" data-jp-front="jp">Japanese</button>
+                <button type="button" class="settings-select-btn" data-jp-front="reading">Reading</button>
+                <button type="button" class="settings-select-btn" data-jp-front="meaning">Meaning</button>
+            </div>
+
+            <div class="settings-input-row">
+                <span>Daily Goal (cards)</span>
+                <input type="number" id="jpDailyGoalInput" class="settings-num-input" min="5" max="200" value="20">
+            </div>
+            <label class="settings-toggle"><span>Show Reading Hints</span><input type="checkbox" id="jpToggleHint" checked></label>
+            <label class="settings-toggle"><span>Show Romaji</span><input type="checkbox" id="jpToggleRomaji" checked></label>
+            <label class="settings-toggle"><span>Show Vocab Stories</span><input type="checkbox" id="jpToggleStory" checked></label>
+            <label class="settings-toggle"><span>Auto-Play Pronunciation</span><input type="checkbox" id="jpToggleAutoSpeak"></label>
+            <label class="settings-toggle"><span>Show Images on Front</span><input type="checkbox" id="jpToggleMediaFront" checked></label>
+            <label class="settings-toggle"><span>Show Media on Back</span><input type="checkbox" id="jpToggleMediaBack" checked></label>
+
+            <hr class="settings-divider">
+            <div class="settings-action-row">
+                <button type="button" id="jpOpenAnkiBtn" class="settings-action-btn">AnkiConnect Sync…</button>
+                <button type="button" id="jpOpenMediaBtn" class="settings-action-btn">Manage Media…</button>
+            </div>
+            <button type="button" id="jpOpenPacksBtn" class="settings-action-btn">Download Full JLPT Packs (N5–N1)…</button>
+            <button type="button" id="jpExportAllDataBtn" class="settings-action-btn">Export All Extension Data (JSON)</button>
+            <div class="settings-action-row">
+                <button type="button" id="jpExportJsonBtn" class="settings-action-btn">Export JSON</button>
+                <button type="button" id="jpExportCsvBtn" class="settings-action-btn">Export CSV</button>
+                <label class="settings-action-btn file-btn-label">
+                    Import .txt/.csv/.json
+                    <input type="file" id="jpImportFile" accept=".txt,.tsv,.csv,.json,text/plain,text/csv,text/tab-separated-values,application/json" hidden>
+                </label>
+            </div>
+            <button type="button" id="jpResetProgressBtn" class="settings-reset-btn">Reset Study Progress</button>
+        </div>
+    </div>
+
+    <!-- AnkiConnect Live Sync Modal -->
+    <div id="jpAnkiModal" class="app-modal-backdrop" role="dialog" aria-modal="true" aria-label="AnkiConnect sync">
+        <div class="app-modal-card quote-settings-modal-card jp-anki-modal-card">
+            <div class="quote-modal-header">
+                <div class="app-modal-title">AnkiConnect Sync</div>
+                <button id="closeJpAnkiBtn" class="close-forecast-btn is-inline" type="button" title="Close" aria-label="Close Anki sync">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+                </button>
+            </div>
+
+            <div id="jpAnkiStatus" class="jp-anki-status" data-tone="muted">Install AnkiConnect (2055492159) in Anki Desktop, then click Connect.</div>
+
+            <div class="jp-anki-origin-box">
+                <span class="jp-anki-origin-label">Add to AnkiConnect <code>webCorsOriginList</code>:</span>
+                <div class="jp-anki-origin-row">
+                    <code id="jpAnkiOriginText" class="jp-anki-origin-code">chrome-extension://...</code>
+                    <button type="button" id="jpAnkiCopyOriginBtn" class="ws-tool-btn">Copy</button>
+                </div>
+            </div>
+
+            <div class="jp-anki-url-row">
+                <input type="text" id="jpAnkiUrlInput" class="app-modal-input" value="http://127.0.0.1:8765" placeholder="http://127.0.0.1:8765" aria-label="AnkiConnect URL">
+                <button type="button" id="jpAnkiTestBtn" class="ws-tool-btn">Connect</button>
+            </div>
+
+            <div class="settings-input-row">
+                <span>Anki Deck</span>
+                <select id="jpAnkiDeckSelect" class="jp-mgr-filter jp-anki-select"></select>
+            </div>
+
+            <div class="settings-input-row">
+                <span>Cards to Sync</span>
+                <select id="jpAnkiQuerySelect" class="jp-mgr-filter jp-anki-select">
+                    <option value="dueOrNew">Due + New (max 250)</option>
+                    <option value="due">Due Only</option>
+                    <option value="all">All Active (max 250)</option>
+                </select>
+            </div>
+
+            <div id="jpAnkiFieldsBox" class="jp-anki-fields-box" hidden>
+                <div class="settings-heading">Note Field Mapping</div>
+                <div class="jp-import-map-grid">
+                    <label class="jp-import-map-item"><span>Front *</span><select id="jpAnkiMapChar" class="jp-mgr-filter"></select></label>
+                    <label class="jp-import-map-item"><span>Meaning *</span><select id="jpAnkiMapMeaning" class="jp-mgr-filter"></select></label>
+                    <label class="jp-import-map-item"><span>Reading</span><select id="jpAnkiMapReading" class="jp-mgr-filter"></select></label>
+                    <label class="jp-import-map-item"><span>Romaji</span><select id="jpAnkiMapRomaji" class="jp-mgr-filter"></select></label>
+                    <label class="jp-import-map-item"><span>Example</span><select id="jpAnkiMapExample" class="jp-mgr-filter"></select></label>
+                </div>
+            </div>
+
+            <label class="settings-toggle"><span>Sync Ratings Back to Anki</span><input type="checkbox" id="jpAnkiSyncRatings" checked></label>
+
+            <div class="settings-action-row">
+                <button type="button" id="jpAnkiSyncBtn" class="app-modal-btn is-primary">Sync Now</button>
+                <button type="button" id="jpAnkiClearBtn" class="settings-reset-btn">Disconnect</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Anki .txt / .tsv / .csv Import Mapper Modal -->
+    <div id="jpImportModal" class="app-modal-backdrop" role="dialog" aria-modal="true" aria-label="Import deck file">
+        <div class="app-modal-card quote-settings-modal-card jp-import-modal-card">
+            <div class="quote-modal-header">
+                <div class="app-modal-title">Import Anki / TSV / CSV Deck</div>
+                <button id="closeJpImportBtn" class="close-forecast-btn is-inline" type="button" title="Close" aria-label="Close import mapper">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+                </button>
+            </div>
+            <div id="jpImportSummary" class="jp-anki-status" data-tone="muted">Select a file to map columns.</div>
+
+            <div class="settings-input-row">
+                <span>Target Deck</span>
+                <input type="text" id="jpImportDeckInput" class="settings-text-input" maxlength="28" placeholder="Imported">
+            </div>
+            <label class="settings-toggle"><span>Skip first row (header)</span><input type="checkbox" id="jpImportSkipHeader"></label>
+            <label class="settings-toggle"><span>Skip duplicate cards</span><input type="checkbox" id="jpImportSkipDupes" checked></label>
+
+            <div class="settings-heading">Map Columns</div>
+            <div id="jpImportMapGrid" class="jp-import-map-grid"></div>
+
+            <div class="settings-heading">Preview (first 3 rows)</div>
+            <div id="jpImportPreview" class="jp-import-preview"></div>
+
+            <button type="button" id="jpImportConfirmBtn" class="app-modal-btn is-primary">Import Cards</button>
+        </div>
+    </div>
+
+    <!-- Card Media Manager Modal (Images, GIFs, Audio, Video & Anki collection.media) -->
+    <div id="jpMediaModal" class="app-modal-backdrop" role="dialog" aria-modal="true" aria-label="Manage card media">
+        <div class="app-modal-card quote-settings-modal-card jp-media-modal-card">
+            <div class="quote-modal-header">
+                <div id="jpMediaTitle" class="app-modal-title">Card Media</div>
+                <button id="closeJpMediaBtn" class="close-forecast-btn is-inline" type="button" title="Close" aria-label="Close media manager">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+                </button>
+            </div>
+
+            <div id="jpMediaList" class="jp-media-list"></div>
+
+            <div data-media-card-only class="jp-media-section">
+                <div class="settings-heading">Attach Local File (Stored Offline)</div>
+                <label class="settings-action-btn file-btn-label">
+                    Upload Image / GIF / Audio / Video
+                    <input type="file" id="jpMediaFileInput" accept="image/*,audio/*,video/*" multiple hidden>
+                </label>
+
+                <div class="settings-heading">Attach Remote URL (HTTPS)</div>
+                <div class="jp-media-url-row">
+                    <input type="url" id="jpMediaUrlInput" class="app-modal-input" placeholder="https://example.com/clip.mp3">
+                    <select id="jpMediaUrlType" class="jp-mgr-filter" aria-label="Media type">
+                        <option value="images">Image</option>
+                        <option value="audio">Audio</option>
+                        <option value="videos">Video</option>
+                    </select>
+                    <button type="button" id="jpMediaAddUrlBtn" class="ws-tool-btn">Add</button>
+                </div>
+            </div>
+
+            <hr class="settings-divider">
+            <div class="settings-heading-row">
+                <span class="settings-heading">Offline Anki Media Cache</span>
+                <span id="jpMediaStorageStat" class="settings-muted-count">0 files</span>
+            </div>
+            <label class="settings-action-btn file-btn-label">
+                Import Matching collection.media Files
+                <input type="file" id="jpMediaBulkInput" accept="image/*,audio/*,video/*" multiple hidden>
+            </label>
+        </div>
+    </div>
+
+    <!-- Full JLPT Packs Modal (OpenJLPT N5–N1 cached offline in IndexedDB) -->
+    <div id="jpPacksModal" class="app-modal-backdrop" role="dialog" aria-modal="true" aria-label="Full JLPT packs">
+        <div class="app-modal-card quote-settings-modal-card jp-packs-modal-card">
+            <div class="quote-modal-header">
+                <div class="app-modal-title">Full JLPT Packs (OpenJLPT)</div>
+                <button id="closeJpPacksBtn" class="close-forecast-btn is-inline" type="button" title="Close" aria-label="Close JLPT packs">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+                </button>
+            </div>
+            <div id="jpPacksStatus" class="jp-anki-status" data-tone="muted">Download complete N5–N1 vocab (7,811) &amp; kanji (2,383) packs for offline study.</div>
+            <div id="jpPacksList" class="jp-packs-list"></div>
+            <button type="button" id="jpPacksInstallAllBtn" class="app-modal-btn is-primary">Download All (N5–N1)</button>
+            <div class="jp-packs-attrib">
+                Data: <a href="https://github.com/evanclan/OpenJLPT" target="_blank" rel="noopener noreferrer">OpenJLPT</a> (CC BY-SA 4.0) · JMdict, KANJIDIC2, Tatoeba (CC BY 2.0 FR), Jonathan Waller.
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Zoom Lightbox -->
+    <div id="jpMediaLightbox" class="jp-media-lightbox" role="dialog" aria-modal="true" aria-label="Image preview"></div>
+
+    <!-- Dedicated Quote Settings Modal (opened from Quote right-click -> Quote Settings...) -->
+    <div id="quoteSettingsModal" class="app-modal-backdrop" role="dialog" aria-modal="true" aria-label="Quote settings">
+        <div class="app-modal-card quote-settings-modal-card">
+            <div class="quote-modal-header">
+                <div class="app-modal-title">Quote Settings</div>
+                <button id="closeQuoteSettingsBtn" class="close-forecast-btn is-inline" type="button" title="Close" aria-label="Close quote settings">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+                </button>
+            </div>
+            <div class="settings-heading-row">
+                <span class="settings-heading">Categories</span>
+                <span id="quoteFavCount" class="settings-muted-count">0 saved</span>
+            </div>
+            <div id="quoteCategoryGrid" class="quote-category-grid"></div>
+
+            <div class="settings-heading">Rotation Mode</div>
+            <div class="settings-select-group">
+                <button type="button" class="settings-select-btn" data-quote-mode="random">Random</button>
+                <button type="button" class="settings-select-btn" data-quote-mode="daily">Daily</button>
+                <button type="button" class="settings-select-btn" data-quote-mode="rotate">Timer</button>
+            </div>
+            <div id="quoteRotateRow" class="settings-input-row" hidden>
+                <span>Every (minutes)</span>
+                <input type="number" id="quoteRotateMinutesInput" class="settings-num-input" min="1" max="180" value="15">
+            </div>
+
+            <label class="settings-toggle">
+                <span>Favorites Only</span>
+                <input type="checkbox" id="toggleQuoteFavoritesOnly">
+            </label>
+            <label class="settings-toggle">
+                <span>Live Online Quotes</span>
+                <input type="checkbox" id="toggleQuoteLiveApi">
+            </label>
+
+            <hr class="settings-divider">
+            <div class="settings-heading-row">
+                <span class="settings-heading">Custom Quotes</span>
+                <button type="button" id="addCustomQuoteBtn" class="mini-icon-btn" title="Add custom quote">+ Add</button>
+            </div>
+            <div id="customQuotesList" class="custom-quotes-list"></div>
+            <div class="settings-action-row">
+                <button type="button" id="exportQuotesBtn" class="settings-action-btn">Export Quotes</button>
+                <label class="settings-action-btn file-btn-label">
+                    Import Quotes
+                    <input type="file" id="importQuotesFile" accept="application/json" hidden>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Weather 7-Day Forecast Modal -->
+    <div id="weatherForecastModal" class="forecast-modal">
+        <div class="forecast-content">
+            <button id="closeForecastBtn" class="close-forecast-btn" type="button" title="Close Forecast" aria-label="Close forecast">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/></svg>
+            </button>
+            <div class="forecast-header">
+                <div id="forecastLocationName" class="forecast-location-name">Location</div>
+                <div class="forecast-title">7-Day Forecast</div>
+                <div id="forecastCurrentMeta" class="forecast-current-meta"></div>
+            </div>
+            <div id="forecastDaysContainer" class="forecast-days-container"></div>
+        </div>
+    </div>
+
+    <!-- Dedicated Zen Focus Mode Overlay (Balanced Side-by-Side: Timer | Watch) -->
+    <div id="focusZenOverlay" class="focus-zen-overlay" role="dialog" aria-label="Focus mode" aria-hidden="true">
+        <div class="focus-zen-content">
+            <div class="focus-zen-badge">
+                <span class="focus-zen-dot"></span>
+                <span id="focusZenLabel">Focus Session</span>
+            </div>
+            <div id="focusZenTimer" class="focus-zen-timer">25:00</div>
+            <div class="focus-zen-progress-track">
+                <div id="focusZenProgressBar" class="focus-zen-progress-bar"></div>
+            </div>
+            <div class="focus-zen-actions">
+                <button type="button" id="focusZenToggleBtn" class="focus-zen-btn is-primary">Pause</button>
+                <button type="button" id="focusZenResetBtn" class="focus-zen-btn">Reset</button>
+                <button type="button" id="focusZenFullscreenBtn" class="focus-zen-btn" title="Toggle Fullscreen">Fullscreen</button>
+                <button type="button" id="focusZenExitBtn" class="focus-zen-btn is-subtle">Exit</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
 </body>
 
 </html>

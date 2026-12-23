@@ -1,0 +1,325 @@
+/* Date */
+.date-block { width: 100%; }
+.date-label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: 2px;
+}
+.date-value { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.01em; }
+
+/* Quotes */
+.quote-card { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.quote-meta-row { display: flex; justify-content: space-between; align-items: center; }
+.quote-category-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--shade-3) 10%, transparent);
+  color: var(--shade-3);
+  opacity: 0.78;
+}
+.quote-text {
+  font-size: 0.98rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.48;
+  opacity: 0.95;
+  transition: opacity 0.2s ease;
+}
+.quote-author {
+  font-size: 0.78rem;
+  font-weight: 700;
+  opacity: 0.65;
+  align-self: flex-end;
+  letter-spacing: 0.04em;
+  transition: opacity 0.2s ease;
+}
+.quote-refresh-btn:hover { transform: rotate(150deg); }
+
+/* Weather */
+.weather-unit-btn {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--shade-3) 8%, transparent);
+  color: var(--shade-3);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 10%, transparent);
+  cursor: pointer;
+  font-family: inherit;
+}
+.weather-unit-btn:hover { background: color-mix(in srgb, var(--shade-3) 16%, transparent); }
+
+.weather-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+.weather-row:hover { background: color-mix(in srgb, var(--shade-3) 6%, transparent); }
+.weather-info-block { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.weather-location { font-size: 1.1rem; font-weight: 800; }
+.weather-summary { font-size: 0.86rem; opacity: 0.72; margin-top: 2px; }
+.weather-temp-block { display: flex; align-items: center; gap: 10px; }
+.weather-graphic { display: flex; align-items: center; }
+.weather-graphic svg { animation: floatGraphic 3s infinite alternate ease-in-out; }
+.weather-temp { font-size: 2.4rem; font-weight: 800; }
+
+.weather-controls {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+  max-height: 80px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.weather-controls input {
+  flex: 1;
+  min-width: 0;
+  background: color-mix(in srgb, var(--shade-3) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 12%, transparent);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  color: var(--shade-3);
+  outline: none;
+  font-family: inherit;
+}
+.weather-controls button {
+  background: color-mix(in srgb, var(--shade-3) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 14%, transparent);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--shade-3);
+  cursor: pointer;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+}
+.weather-controls button:hover { background: color-mix(in srgb, var(--shade-3) 20%, transparent); }
+
+/* Weather Skeleton */
+.weather-skeleton-loader { display: none; justify-content: space-between; align-items: center; width: 100%; }
+.weather-card.is-loading .weather-skeleton-loader { display: flex; }
+.weather-card.is-loading .weather-info-block,
+.weather-card.is-loading .weather-temp-block { display: none; }
+.weather-skeleton-info { display: flex; flex-direction: column; gap: 8px; }
+.weather-skeleton-temp { display: flex; align-items: center; gap: 10px; }
+.weather-skeleton-line,
+.weather-skeleton-circle {
+  background: color-mix(in srgb, var(--shade-3) 10%, transparent);
+  position: relative;
+  overflow: hidden;
+}
+.weather-skeleton-line { border-radius: 4px; }
+.weather-skeleton-circle { border-radius: 50%; width: 36px; height: 36px; }
+.skeleton-loc { height: 1.2rem; width: 120px; }
+.skeleton-sum { height: 0.85rem; width: 90px; }
+.skeleton-temp-num { height: 2.2rem; width: 52px; }
+.weather-skeleton-line::after,
+.weather-skeleton-circle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--shade-3) 16%, transparent), transparent);
+  transform: translateX(-100%);
+  animation: weather-shimmer 1.6s infinite ease-in-out;
+}
+
+@keyframes floatGraphic { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@keyframes weather-shimmer { 100% { transform: translateX(100%); } }
+
+/* Focus */
+.focus-card { display: flex; flex-direction: column; }
+.focus-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.focus-controls { display: flex; gap: 6px; flex-shrink: 0; }
+.focus-controls button.focus-action {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: all 0.2s ease;
+}
+.focus-controls button.focus-action:disabled { opacity: 0.3; cursor: not-allowed; }
+.focus-controls button.focus-action:hover:not(:disabled) { transform: scale(1.08); }
+.focus-controls button[data-focus-action="start"] { background: rgba(46, 204, 113, 0.14); border: 1px solid rgba(46, 204, 113, 0.3); color: #2ecc71; }
+.focus-controls button[data-focus-action="pause"] { background: rgba(241, 196, 15, 0.14); border: 1px solid rgba(241, 196, 15, 0.3); color: #e2b007; }
+.focus-controls button[data-focus-action="reset"] { background: rgba(231, 76, 60, 0.14); border: 1px solid rgba(231, 76, 60, 0.3); color: #e74c3c; }
+.focus-timer { font-size: 3rem; font-weight: 800; letter-spacing: -0.02em; margin: 2px 0 4px; line-height: 1; }
+.focus-mode { font-size: 0.88rem; opacity: 0.7; margin-bottom: 10px; }
+.focus-settings-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.focus-presets { display: flex; gap: 5px; }
+.focus-presets button,
+.focus-custom-time button {
+  background: color-mix(in srgb, var(--shade-3) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 12%, transparent);
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--shade-3);
+  cursor: pointer;
+  font-family: inherit;
+}
+.focus-presets button:hover,
+.focus-custom-time button:hover { background: color-mix(in srgb, var(--shade-3) 16%, transparent); }
+.focus-custom-time { display: flex; gap: 4px; max-width: 112px; }
+.focus-custom-time input {
+  width: 100%;
+  background: color-mix(in srgb, var(--shade-3) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 12%, transparent);
+  color: var(--shade-3);
+  border-radius: 8px;
+  padding: 5px 6px;
+  font-size: 0.78rem;
+  text-align: center;
+  outline: none;
+  font-family: inherit;
+}
+.focus-inline-error {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: #ff6b6b;
+  font-weight: 600;
+}
+
+/* Shortcuts — Clean, Overflow-Free Grid */
+.shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.shortcut-tile {
+  position: relative;
+  min-width: 0;
+}
+
+.shortcut-chip {
+  width: 100%;
+  min-width: 0;
+  background: color-mix(in srgb, var(--shade-3) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 9%, transparent);
+  color: var(--shade-3);
+  border-radius: 14px;
+  padding: 12px 6px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.shortcut-chip:hover {
+  background: color-mix(in srgb, var(--shade-3) 12%, transparent);
+  border-color: color-mix(in srgb, var(--shade-3) 18%, transparent);
+  transform: translateY(-2px);
+}
+
+.shortcut-grid.is-editing .shortcut-chip {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--shade-2) 55%, transparent);
+}
+
+.shortcut-icon-wrap {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.shortcut-icon-wrap svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.shortcut-favicon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+.shortcut-initial {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--shade-3) 14%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.shortcut-initial[hidden] {
+  display: none !important;
+}
+
+.shortcut-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shortcut-remove-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #e04848;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.shortcut-remove-badge:hover {
+  transform: scale(1.1);
+}
+
+.shortcut-empty {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+  opacity: 0.6;
+  text-align: center;
+  padding: 12px 0;
+}

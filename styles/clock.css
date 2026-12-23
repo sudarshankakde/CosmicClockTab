@@ -1,0 +1,245 @@
+:root {
+  --clock-base-scale: 1;
+  --clock-seconds-boost: 1;
+}
+
+body.second-hand-hidden:not(.clock-digital-only) {
+  --clock-seconds-boost: 1.28;
+}
+
+.container {
+  position: relative;
+  width: 530px;
+  height: 530px;
+  justify-self: center;
+  align-self: center;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-origin: center center;
+  transform: scale(calc(var(--clock-base-scale) * var(--clock-seconds-boost)));
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sun {
+  height: var(--sun-size);
+  width: var(--sun-size);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    var(--shade-3) 0%,
+    color-mix(in srgb, var(--shade-3) 70%, var(--shade-2)) 100%
+  );
+  z-index: 26;
+  box-shadow:
+    0 0 35px color-mix(in srgb, var(--shade-3) 55%, transparent),
+    inset -2px -2px 6px rgba(0, 0, 0, 0.2),
+    inset 2px 2px 6px rgba(255, 255, 255, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.sun:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 45px var(--shade-3),
+    inset -2px -2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.time {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--background);
+  font-weight: 800;
+  line-height: 0.92;
+  font-family: inherit;
+}
+
+#currentHour,
+#currentMinute {
+  font-size: calc(1.8rem * var(--clock-font-scale));
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.time-ampm {
+  font-size: calc(0.68rem * var(--clock-font-scale));
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  opacity: 0.72;
+  margin-top: 4px;
+}
+
+.time-ampm[hidden] {
+  display: none;
+}
+
+.time-separator {
+  width: 28px;
+  height: 2px;
+  background: var(--background);
+  opacity: 0.25;
+  margin: 6px 0;
+  border-radius: 2px;
+}
+
+/* Digital-only minimal mode */
+body.clock-digital-only .orbit-1,
+body.clock-digital-only .orbit-2,
+body.clock-digital-only .orbit-3,
+body.clock-digital-only .planet-1,
+body.clock-digital-only .planet-2,
+body.clock-digital-only .planet-3 {
+  display: none !important;
+}
+
+body.clock-digital-only .sun {
+  width: auto;
+  height: auto;
+  border-radius: 28px;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.clock-digital-only .time {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--shade-3);
+}
+
+body.clock-digital-only #currentHour,
+body.clock-digital-only #currentMinute {
+  font-size: clamp(4.5rem, calc(7rem * var(--clock-font-scale)), 12rem);
+}
+
+body.clock-digital-only .time-separator {
+  width: auto;
+  height: auto;
+  background: transparent;
+  margin: 0;
+  opacity: 0.5;
+}
+
+body.clock-digital-only .time-separator::before {
+  content: ":";
+  font-size: clamp(4rem, calc(6rem * var(--clock-font-scale)), 10rem);
+  font-weight: 700;
+}
+
+body.clock-digital-only .time-ampm {
+  font-size: calc(1.3rem * var(--clock-font-scale));
+  margin-left: 6px;
+}
+
+/* Orbits */
+.orbit-1,
+.orbit-2,
+.orbit-3 {
+  background: transparent;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.orbit-1 {
+  width: 260px;
+  height: 260px;
+  border: var(--orbit-thickness) dashed color-mix(in srgb, var(--shade-3) 25%, transparent);
+  z-index: 25;
+}
+
+.orbit-2 {
+  width: 390px;
+  height: 390px;
+  border: var(--orbit-thickness) solid color-mix(in srgb, var(--shade-3) 15%, transparent);
+  z-index: 23;
+}
+
+.orbit-3 {
+  width: 520px;
+  height: 520px;
+  border: var(--orbit-thickness) dashed color-mix(in srgb, var(--shade-3) 10%, transparent);
+  z-index: 21;
+}
+
+.orbit-dotted {
+  border-style: dotted !important;
+}
+
+.orbit-solid {
+  border-style: solid !important;
+}
+
+.planet-1,
+.planet-2,
+.planet-3 {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  transform-origin: center center;
+}
+
+#hour { z-index: 24; }
+#minute { z-index: 22; }
+#second { z-index: 20; transition: opacity 0.45s ease, transform 0.45s ease; }
+#orbitRing3 { transition: opacity 0.45s ease, transform 0.45s ease; }
+
+body.second-hand-hidden #second,
+body.second-hand-hidden #orbitRing3 {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0) !important;
+}
+
+.planet-body {
+  position: absolute;
+  border-radius: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+  transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.25s ease;
+  pointer-events: auto;
+  animation: planetPulse 6s infinite alternate ease-in-out;
+}
+
+.planet-hour {
+  width: calc(var(--planet-size) * 1.5);
+  height: calc(var(--planet-size) * 1.5);
+  top: calc(265px - 130px - (var(--planet-size) * 1.5 / 2));
+  background: radial-gradient(circle at 30% 30%, #FFDF73 0%, #E68A00 100%);
+  box-shadow: 0 0 20px rgba(230, 138, 0, 0.7), inset -2px -2px 5px rgba(0, 0, 0, 0.4);
+}
+
+.planet-minute {
+  width: calc(var(--planet-size) * 1.125);
+  height: calc(var(--planet-size) * 1.125);
+  top: calc(265px - 195px - (var(--planet-size) * 1.125 / 2));
+  background: radial-gradient(circle at 30% 30%, #A3F7FF 0%, #008AA6 100%);
+  box-shadow: 0 0 15px rgba(0, 138, 166, 0.7), inset -2px -2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.planet-second {
+  width: calc(var(--planet-size) * 0.625);
+  height: calc(var(--planet-size) * 0.625);
+  top: calc(265px - 260px - (var(--planet-size) * 0.625 / 2));
+  background: radial-gradient(circle at 30% 30%, #F5D6FF 0%, #A200FF 100%);
+  box-shadow: 0 0 12px rgba(162, 0, 255, 0.9);
+}
+
+.planet-body:hover {
+  transform: translateX(-50%) scale(1.32);
+}
+
+@keyframes planetPulse {
+  0% { filter: brightness(1); }
+  100% { filter: brightness(1.18) drop-shadow(0 0 5px rgba(255, 255, 255, 0.15)); }
+}

@@ -1,0 +1,336 @@
+/* Spatial Zone Styling + Frameless Ambient Blend */
+body.frameless-widgets .widget-header {
+  display: none;
+}
+
+body.frameless-widgets .feature-panel {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* Top-Left Temporal Cluster: Greeting + Date + Inline Weather */
+.zone-top-left .date-label {
+  display: none;
+}
+
+.zone-top-left .date-value {
+  font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.zone-top-left .weather-card {
+  margin-top: 2px;
+}
+
+.zone-top-left .weather-row {
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 2px 0;
+  cursor: pointer;
+}
+
+.zone-top-left .weather-row:hover {
+  background: transparent;
+}
+
+.zone-top-left .weather-temp-block {
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.zone-top-left .weather-graphic svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.25s ease;
+}
+
+.zone-top-left .weather-row:hover .weather-graphic svg {
+  transform: scale(1.12);
+}
+
+.zone-top-left .weather-temp {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.zone-top-left .weather-info-block {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.zone-top-left .weather-summary {
+  font-size: 0.84rem;
+  opacity: 0.65;
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+.zone-top-left .weather-summary::before {
+  content: "\00B7";
+  margin-right: 6px;
+  opacity: 0.55;
+}
+
+.zone-top-left .weather-card.weather-empty .weather-temp-block,
+.zone-top-left .weather-card.weather-empty .weather-summary::before {
+  display: none;
+}
+
+.zone-top-left .weather-location {
+  font-size: 0.82rem;
+  font-weight: 500;
+  opacity: 0.48;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zone-top-left .weather-location::before {
+  content: "\00B7";
+  margin-right: 6px;
+  opacity: 0.55;
+}
+
+.zone-top-left .weather-controls {
+  max-width: 260px;
+  margin-top: 8px;
+}
+
+/* Bottom-Center Editorial Quote — Dead-Center Above Dock */
+.zone-bottom #widget-quote {
+  width: auto;
+  max-width: min(680px, 90vw);
+  display: flex;
+  justify-content: center;
+}
+
+.zone-bottom .quote-card {
+  width: auto;
+  overflow: visible;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  margin: 0 auto;
+}
+
+.zone-bottom .quote-meta-row {
+  display: none;
+}
+
+.zone-bottom .quote-text {
+  cursor: pointer;
+  padding-inline: 10px;
+  font-size: 0.94rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.45;
+  opacity: 0.8;
+  text-align: center;
+  transition: opacity 0.2s ease;
+}
+
+.zone-bottom .quote-text:hover {
+  opacity: 1;
+}
+
+.zone-bottom .quote-author {
+  align-self: center;
+  font-size: 0.74rem;
+  font-weight: 600;
+  opacity: 0.5;
+  letter-spacing: 0.03em;
+}
+
+/* Bottom-Center Single-Row Floating Shortcuts Dock */
+.zone-bottom #widget-shortcuts {
+  width: auto;
+  max-width: min(820px, 92vw);
+}
+
+.zone-bottom .shortcuts-panel {
+  width: auto;
+}
+
+.zone-bottom .shortcut-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--shade-3) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 9%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.zone-bottom .shortcut-tile {
+  width: 58px;
+}
+
+.zone-bottom .shortcut-chip {
+  background: transparent;
+  border: none;
+  padding: 6px 2px 4px;
+  gap: 4px;
+  border-radius: 12px;
+}
+
+.zone-bottom .shortcut-chip:hover {
+  background: transparent;
+  transform: translateY(-3px);
+}
+
+.zone-bottom .shortcut-icon-wrap svg {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zone-bottom .shortcut-chip:hover .shortcut-icon-wrap {
+  transform: scale(1.16);
+}
+
+.zone-bottom .shortcut-label {
+  font-size: 0.66rem;
+  font-weight: 600;
+  opacity: 0.62;
+  transition: opacity 0.2s ease;
+}
+
+.zone-bottom .shortcut-chip:hover .shortcut-label {
+  opacity: 1;
+}
+
+.shortcut-add-tile,
+.shortcut-done-tile {
+  border: 1px dashed color-mix(in srgb, var(--shade-3) 26%, transparent) !important;
+  cursor: pointer;
+  color: var(--shade-3);
+  font-family: inherit;
+}
+
+.shortcut-done-tile {
+  border-color: color-mix(in srgb, var(--shade-2) 55%, transparent) !important;
+}
+
+.shortcut-add-plus {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Focus Action Ghost Rings */
+body.frameless-widgets .focus-controls button.focus-action {
+  background: color-mix(in srgb, var(--shade-3) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 14%, transparent);
+  color: var(--shade-3);
+  opacity: 0.8;
+}
+
+body.frameless-widgets .focus-controls button[data-focus-action="start"]:hover:not(:disabled) {
+  background: rgba(46, 204, 113, 0.16);
+  border-color: rgba(46, 204, 113, 0.5);
+  color: #2ecc71;
+  opacity: 1;
+}
+
+body.frameless-widgets .focus-controls button[data-focus-action="pause"]:hover:not(:disabled) {
+  background: rgba(241, 196, 15, 0.16);
+  border-color: rgba(241, 196, 15, 0.5);
+  color: #e2b007;
+  opacity: 1;
+}
+
+body.frameless-widgets .focus-controls button[data-focus-action="reset"]:hover:not(:disabled) {
+  background: rgba(231, 76, 60, 0.16);
+  border-color: rgba(231, 76, 60, 0.5);
+  color: #e74c3c;
+  opacity: 1;
+}
+
+body.frameless-widgets .focus-presets button,
+body.frameless-widgets .focus-custom-time button,
+body.frameless-widgets .focus-custom-time input {
+  background: color-mix(in srgb, var(--shade-3) 4%, transparent);
+  border-color: color-mix(in srgb, var(--shade-3) 12%, transparent);
+}
+
+/* Clean Notes & Tasks inside Workspace */
+body.frameless-widgets .notes-toolbar,
+body.frameless-widgets .notes-footer {
+  background: transparent;
+  border-color: transparent;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+body.frameless-widgets .notes-card:hover .notes-toolbar,
+body.frameless-widgets .notes-card:focus-within .notes-toolbar,
+body.frameless-widgets .notes-card:hover .notes-footer,
+body.frameless-widgets .notes-card:focus-within .notes-footer {
+  opacity: 1;
+}
+
+body.frameless-widgets .note-tab {
+  background: transparent;
+  border-color: transparent;
+  padding: 3px 8px;
+}
+
+body.frameless-widgets .note-tab.is-active {
+  background: transparent;
+  border-bottom: 1.5px solid var(--shade-2);
+  border-radius: 0;
+}
+
+body.frameless-widgets .todo-form {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--shade-3) 14%, transparent);
+  border-radius: 0;
+  padding: 2px 0 8px;
+}
+
+body.frameless-widgets .todo-input-toolbar,
+body.frameless-widgets .todo-filter-bar {
+  border-top: none;
+}
+
+body.frameless-widgets .todo-filter-btn {
+  border-color: transparent;
+  padding: 2px 6px;
+}
+
+body.frameless-widgets .todo-filter-btn.is-active {
+  background: transparent;
+  border-bottom: 1.5px solid var(--shade-2);
+  border-radius: 0;
+}
+
+body.frameless-widgets .todo-item {
+  background: transparent;
+  border-color: transparent;
+  border-bottom: 1px solid color-mix(in srgb, var(--shade-3) 7%, transparent);
+  border-radius: 0;
+  padding: 8px 0;
+  transition: transform 0.2s ease;
+}
+
+body.frameless-widgets .todo-item:hover {
+  transform: translateX(3px);
+}

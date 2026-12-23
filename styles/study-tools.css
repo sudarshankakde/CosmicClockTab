@@ -1,0 +1,321 @@
+/* SRS Ratings & Flashcard Navigation */
+.jp-rating-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0.28;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.jp-rating-bar.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.jp-rate-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 72px;
+  padding: 7px 14px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--shade-3) 14%, transparent);
+  background: color-mix(in srgb, var(--shade-3) 6%, transparent);
+  color: var(--shade-3);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.jp-rate-sub { font-size: 0.62rem; font-weight: 600; opacity: 0.6; }
+.jp-rate-btn:hover { transform: translateY(-1px); }
+.jp-rate-btn.is-again:hover { background: rgba(231, 76, 60, 0.2); border-color: rgba(231, 76, 60, 0.5); color: #ff6b6b; }
+.jp-rate-btn.is-hard:hover { background: rgba(241, 196, 15, 0.2); border-color: rgba(241, 196, 15, 0.5); color: #f1c40f; }
+.jp-rate-btn.is-good:hover { background: rgba(46, 204, 113, 0.2); border-color: rgba(46, 204, 113, 0.5); color: #2ecc71; }
+.jp-rate-btn.is-easy:hover { background: rgba(95, 189, 255, 0.22); border-color: rgba(95, 189, 255, 0.55); color: #5fbdff; }
+
+.jp-nav-row { display: flex; align-items: center; gap: 8px; }
+.jp-card-counter { font-size: 0.74rem; font-weight: 600; opacity: 0.6; font-variant-numeric: tabular-nums; min-width: 48px; text-align: center; }
+.jp-empty-state { font-size: 0.9rem; opacity: 0.65; text-align: center; padding: 48px 16px; }
+
+/* Slide 3 — Quiz Mode, Deck Manager & Customize Modal */
+.jp-quiz-stage {
+  width: min(560px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding-top: clamp(6px, 2.5vh, 22px);
+}
+
+.jp-quiz-card {
+  width: 100%;
+  border-radius: 24px;
+  padding: 20px 24px;
+  background: color-mix(in srgb, var(--shade-3) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 12%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.jp-quiz-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.jp-quiz-prompt {
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif;
+  font-size: clamp(2.8rem, 5.8vw, 4.2rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+.jp-quiz-prompt.is-meaning {
+  font-family: inherit;
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+}
+
+.jp-quiz-options {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.jp-quiz-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--shade-3) 12%, transparent);
+  background: color-mix(in srgb, var(--shade-3) 5%, transparent);
+  color: var(--shade-3);
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.jp-quiz-option:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--shade-3) 10%, transparent);
+}
+
+.jp-quiz-option.is-correct {
+  background: rgba(46, 204, 113, 0.22);
+  border-color: rgba(46, 204, 113, 0.6);
+}
+
+.jp-quiz-option.is-wrong {
+  background: rgba(231, 76, 60, 0.2);
+  border-color: rgba(231, 76, 60, 0.55);
+}
+
+.jp-quiz-key {
+  font-size: 0.68rem;
+  font-weight: 800;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--shade-3) 10%, transparent);
+  flex-shrink: 0;
+}
+
+.jp-quiz-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.jp-quiz-sub {
+  margin-left: auto;
+  font-size: 0.72rem;
+  opacity: 0.6;
+}
+
+.jp-quiz-feedback {
+  font-size: 0.84rem;
+  text-align: center;
+  opacity: 0.88;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--shade-3) 6%, transparent);
+}
+
+.jp-quiz-next {
+  padding: 8px 16px;
+  font-size: 0.78rem;
+}
+
+/* Deck Manager (Browse & Customize every card) */
+.jp-deck-pane {
+  gap: 10px;
+  align-items: stretch;
+}
+
+.jp-mgr-controls {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) auto auto auto;
+  gap: 8px;
+}
+
+.jp-mgr-search {
+  padding: 8px 12px;
+  font-size: 0.82rem;
+}
+
+.jp-mgr-filter,
+.jp-mgr-level-select {
+  background: color-mix(in srgb, var(--shade-3) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 12%, transparent);
+  color: var(--shade-3);
+  border-radius: 10px;
+  padding: 6px 9px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.jp-mgr-filter option,
+.jp-mgr-level-select option {
+  background: var(--background);
+  color: var(--shade-3);
+}
+
+.jp-mgr-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jp-mgr-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.jp-mgr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: max(180px, calc(100vh - 415px));
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding-bottom: 12px;
+}
+
+.jp-mgr-list::-webkit-scrollbar {
+  display: none;
+}
+
+.jp-mgr-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--shade-3) 4.5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--shade-3) 9%, transparent);
+  transition: opacity 0.18s ease, background 0.18s ease;
+}
+
+.jp-mgr-row:hover {
+  background: color-mix(in srgb, var(--shade-3) 7.5%, transparent);
+}
+
+.jp-mgr-row.is-excluded {
+  opacity: 0.42;
+}
+
+.jp-mgr-check {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--shade-2);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.jp-mgr-char {
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  min-width: 58px;
+}
+
+.jp-mgr-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.jp-mgr-meaning {
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jp-mgr-sub {
+  font-size: 0.7rem;
+  opacity: 0.58;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.jp-mgr-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.jp-mgr-empty {
+  text-align: center;
+  padding: 36px 12px;
+  opacity: 0.6;
+  font-size: 0.86rem;
+}
+
+/* Customize Modal Helpers */
+.jp-cust-modal-card {
+  width: min(440px, 92vw);
+}
+
+.jp-cust-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+
+@media (max-width: 680px) {
+  .jp-mgr-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .jp-mgr-search {
+    grid-column: 1 / -1;
+  }
+  .jp-quiz-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jp-cust-btn-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
